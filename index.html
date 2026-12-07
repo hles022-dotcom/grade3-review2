@@ -1,0 +1,2874 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>期末勇者闖關島：1/1～1/15 國語＆數學加強版複習挑戰</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入圓潤清晰繁體中文字型 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFDF7',
+                        creamDark: '#FFF4DC',
+                        chinese: {
+                            light: '#FFF1EE',
+                            border: '#FCA5A5',
+                            main: '#F26B5B',
+                            dark: '#C84332'
+                        },
+                        math: {
+                            light: '#EFF8FF',
+                            border: '#93C5FD',
+                            main: '#2589BD',
+                            dark: '#1B5E85'
+                        },
+                        gold: {
+                            light: '#FFFBEB',
+                            border: '#FCD34D',
+                            main: '#F59E0B',
+                            dark: '#B45309'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFDF7;
+            background-image:
+                radial-gradient(#FFE8C2 1.5px, transparent 1.5px),
+                radial-gradient(#FFD8A8 1.5px, #FFFDF7 1.5px);
+            background-size: 38px 38px;
+            background-position: 0 0, 19px 19px;
+            color: #3B332B;
+            overflow-x: hidden;
+        }
+
+        /* 彩虹裝飾橫條 */
+        .rainbow-bar {
+            background: linear-gradient(90deg, #FF8787 0%, #FFC078 20%, #FFE066 42%, #8CE99A 65%, #74C0FC 85%, #B197FC 100%);
+        }
+
+        /* 童趣手繪風圓角立體卡片 */
+        .cute-card {
+            box-shadow: 0 6px 0 rgba(224, 203, 173, 0.65);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .cute-card-gold {
+            box-shadow: 0 6px 0 rgba(245, 158, 11, 0.35);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        /* 3D 微立體按壓按鈕 */
+        .btn-3d {
+            transition: all 0.12s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.16);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
+        }
+
+        /* 國小三年級標準直式分數排版元件 (.frac) */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.22em;
+            font-weight: 900;
+            line-height: 1.05;
+            font-size: 0.95em;
+        }
+        .frac > .num {
+            border-bottom: 2px solid currentColor;
+            padding: 0 0.28em 0.08em;
+            display: block;
+            text-align: center;
+        }
+        .frac > .den {
+            padding: 0.08em 0.28em 0;
+            display: block;
+            text-align: center;
+        }
+
+        /* 吉祥物輕微浮動動畫 */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .float-anim {
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+
+        /* 兌換印章彈出動畫 */
+        @keyframes stampPop {
+            0% { transform: scale(2) rotate(-16deg); opacity: 0; }
+            75% { transform: scale(0.95) rotate(-8deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+        }
+        .stamp-badge {
+            animation: stampPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF4DC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F5B971;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16 selection:bg-amber-200">
+
+    <!-- 繽紛紙花特效 Canvas (不阻擋點擊) -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+    <!-- 右上角動態 Toast 通知容器 -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"></div>
+
+    <!-- 網頁內建圓角 Modal 彈跳視窗（嚴禁使用原生 alert/confirm/prompt） -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-amber-950/50 backdrop-blur-xs p-4">
+        <div class="bg-white border-4 border-amber-300 rounded-3xl max-w-md w-full p-6 shadow-2xl transform transition-all">
+            <div class="text-center">
+                <div id="modal-icon" class="text-5xl mb-3">🌟</div>
+                <h3 id="modal-title" class="text-2xl font-black text-amber-950 mb-2">標題</h3>
+                <div id="modal-body" class="text-base text-stone-700 leading-relaxed mb-6 text-left">內容</div>
+                <div id="modal-actions" class="flex flex-wrap gap-3 justify-center"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頂部彩虹橫幅 -->
+    <div class="rainbow-bar h-3 w-full"></div>
+
+    <!-- 常駐頂部勇者儀表板與四大核心分頁導覽 -->
+    <header class="sticky top-0 z-30 bg-[#FFFDF7]/95 backdrop-blur-md border-b-4 border-amber-200 shadow-xs">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3">
+            <!-- 上排：勇者稱號 + 吉祥物陪伴語錄 + 星星與進度統計 + 音效開關 -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="hero-avatar" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-200 to-orange-200 border-3 border-amber-400 flex items-center justify-center text-3xl sm:text-4xl shadow-xs shrink-0 float-anim">
+                        🐻
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                            <span id="hero-level-badge" class="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black bg-amber-500 text-white">
+                                Lv.1
+                            </span>
+                            <h1 id="hero-title" class="text-lg sm:text-xl font-black text-amber-950 truncate">
+                                元旦啟程小書僮
+                            </h1>
+                            <span class="text-xs font-black text-rose-600 bg-rose-100 px-2.5 py-0.5 rounded-full border border-rose-200">
+                                1/1～1/15 加強版
+                            </span>
+                        </div>
+                        <!-- 進度條 -->
+                        <div class="mt-1.5 flex items-center gap-2">
+                            <div class="flex-1 h-3.5 bg-amber-100 rounded-full overflow-hidden border border-amber-300 p-0.5 max-w-xs">
+                                <div id="exp-bar" class="h-full rounded-full rainbow-bar transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                            <span id="exp-text" class="text-xs font-bold text-amber-800 whitespace-nowrap">下一級差 80⭐</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側星星統計與音效開關 -->
+                <div class="flex items-center justify-between sm:justify-end gap-2">
+                    <div class="grid grid-cols-3 gap-1.5 sm:gap-3 bg-white border-2 border-amber-200 rounded-2xl px-3 py-1.5 shadow-2xs flex-1 sm:flex-initial">
+                        <div class="text-center px-1.5 border-r border-amber-100">
+                            <div class="text-[11px] sm:text-xs font-bold text-stone-500">可用星星</div>
+                            <div class="text-base sm:text-xl font-black text-amber-600 flex items-center justify-center gap-0.5">
+                                <span>⭐</span><span id="stat-available-stars">0</span>
+                            </div>
+                        </div>
+                        <div class="text-center px-1.5 border-r border-amber-100">
+                            <div class="text-[11px] sm:text-xs font-bold text-stone-500">累計總星</div>
+                            <div class="text-base sm:text-xl font-black text-orange-500 flex items-center justify-center gap-0.5">
+                                <span>🌟</span><span id="stat-total-stars">0</span>
+                            </div>
+                        </div>
+                        <div class="text-center px-1.5">
+                            <div class="text-[11px] sm:text-xs font-bold text-stone-500">15天完成率</div>
+                            <div class="text-base sm:text-xl font-black text-emerald-600">
+                                <span id="stat-progress-pct">0</span><span class="text-xs">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Web Audio API 音效靜音切換按鈕 -->
+                    <button type="button" id="btn-toggle-sound" title="切換音效開關" class="btn-3d w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-300 flex items-center justify-center text-xl shrink-0">
+                        🔊
+                    </button>
+                </div>
+            </div>
+
+            <!-- 下排：四大核心分頁切換按鈕 -->
+            <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3" aria-label="四大核心分頁">
+                <button type="button" data-tab="schedule" class="nav-tab-btn btn-3d py-2.5 px-2.5 rounded-2xl font-black text-xs sm:text-base flex items-center justify-center gap-1.5 border-2">
+                    <span>📅</span><span>15天闖關地圖</span>
+                </button>
+                <button type="button" data-tab="chinese" class="nav-tab-btn btn-3d py-2.5 px-2.5 rounded-2xl font-black text-xs sm:text-base flex items-center justify-center gap-1.5 border-2">
+                    <span>📖</span><span>國語難點特訓營</span>
+                </button>
+                <button type="button" data-tab="math" class="nav-tab-btn btn-3d py-2.5 px-2.5 rounded-2xl font-black text-xs sm:text-base flex items-center justify-center gap-1.5 border-2">
+                    <span>🧮</span><span>數學魔王突破營</span>
+                </button>
+                <button type="button" data-tab="rewards" class="nav-tab-btn btn-3d py-2.5 px-2.5 rounded-2xl font-black text-xs sm:text-base flex items-center justify-center gap-1.5 border-2">
+                    <span>🎁</span><span>集點寶藏屋</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="max-w-5xl mx-auto px-3 sm:px-6 pt-5">
+
+        <!-- 小熊＆小兔吉祥物動態陪伴語錄橫幅 -->
+        <div class="mb-5 bg-gradient-to-r from-amber-100/90 via-orange-50 to-rose-100/90 border-2 border-amber-300 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 shadow-2xs">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl sm:text-3xl shrink-0">🐻🐰</span>
+                <p id="mascot-quote" class="text-xs sm:text-base font-bold text-amber-950 leading-snug">
+                    嗨！從 1/1 元旦連假開始，週末加強突破「造句、修辭、L7除法、L9分數」，平日穩穩複習，期末考一定超有自信！
+                </p>
+            </div>
+            <button type="button" id="btn-exam-overview-modal" class="btn-3d shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border-2 border-amber-400 text-amber-900 font-black text-xs sm:text-sm">
+                📋 查看考程表
+            </button>
+        </div>
+
+        <!-- ==================== 分頁 1：📅 15天闖關地圖（1/1～1/15） ==================== -->
+        <section id="tab-schedule" class="tab-panel space-y-5">
+            <!-- 15天總進度條與篩選器 -->
+            <div class="bg-white border-3 border-amber-300 rounded-3xl p-4 sm:p-5 cute-card space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-amber-950 flex items-center gap-2">
+                            <span>🗺️</span><span>1/1(五)～1/15(五) 期末滿分闖關地圖</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-stone-600 font-bold mt-0.5">
+                            國語：<span class="text-chinese-dark">南一三上 L7～L12（期末考 L7～L11 含語文天地三、四）</span>｜數學：<span class="text-math-dark">康軒三上 L5角・L6面積・L7除法・L8公升和毫升・L9分數</span>
+                        </p>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-200 px-3.5 py-1.5 rounded-2xl text-sm font-black text-amber-900 self-start sm:self-auto shrink-0">
+                        已完成任務：<span id="schedule-done-count" class="text-emerald-600">0</span> / <span id="schedule-total-count">0</span>
+                    </div>
+                </div>
+
+                <!-- 15天整體進度條 -->
+                <div class="w-full h-4 bg-stone-100 rounded-full overflow-hidden border border-stone-200 p-0.5">
+                    <div id="schedule-master-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                </div>
+
+                <!-- 四大篩選按鈕 -->
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <span class="text-xs sm:text-sm font-black text-stone-600 mr-1">🔍 快速篩選：</span>
+                    <button type="button" data-filter="all" class="schedule-filter-btn btn-3d px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black border-2">
+                        全部日期 (15天)
+                    </button>
+                    <button type="button" data-filter="weekend" class="schedule-filter-btn btn-3d px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black border-2">
+                        👑 週末/連假加強日 (5天)
+                    </button>
+                    <button type="button" data-filter="exam" class="schedule-filter-btn btn-3d px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black border-2">
+                        📝 考試日 (7天)
+                    </button>
+                    <button type="button" data-filter="todo" class="schedule-filter-btn btn-3d px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black border-2">
+                        ⏳ 未完成
+                    </button>
+                </div>
+            </div>
+
+            <!-- 15 天日程卡片渲染容器 -->
+            <div id="schedule-days-container" class="space-y-6"></div>
+        </section>
+
+        <!-- ==================== 分頁 2：📖 國語難點特訓營（南一版） ==================== -->
+        <section id="tab-chinese" class="tab-panel hidden space-y-6">
+            <!-- 頂部介紹與三個子模式切換 -->
+            <div class="bg-gradient-to-r from-rose-50 via-orange-50 to-amber-50 border-3 border-chinese-border rounded-3xl p-4 sm:p-6 cute-card space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="px-3 py-0.5 rounded-full text-xs font-black bg-chinese-main text-white">南一版三上 L7～L12 ＆ 語文天地三、四</span>
+                        <h2 class="text-xl sm:text-2xl font-black text-chinese-dark mt-1.5 flex items-center gap-2">
+                            <span>📖</span><span>國語難點特訓營：修辭・造句・易錯字</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-stone-600 font-bold mt-0.5">
+                            每題首次答對立即獲得 <span class="text-amber-600 font-black">+5⭐</span>！已經獲星的題目也可以無限次重複練習喔！
+                        </p>
+                    </div>
+                    <div class="bg-white border-2 border-chinese-border rounded-2xl px-4 py-2 text-center shrink-0">
+                        <div class="text-xs font-bold text-stone-500">國語特訓進度</div>
+                        <div class="text-lg font-black text-chinese-dark"><span id="chinese-mastered-count">0</span> / <span id="chinese-total-q-count">29</span></div>
+                    </div>
+                </div>
+
+                <!-- 子模式按鈕 -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <button type="button" data-cn-mode="rhetoric" class="cn-mode-btn btn-3d py-3 px-4 rounded-2xl font-black text-sm sm:text-base border-2 flex items-center justify-center gap-2">
+                        <span>🔍</span><span>修辭小偵探 (8題)</span>
+                    </button>
+                    <button type="button" data-cn-mode="sentence" class="cn-mode-btn btn-3d py-3 px-4 rounded-2xl font-black text-sm sm:text-base border-2 flex items-center justify-center gap-2">
+                        <span>🧱</span><span>造句積木王 (7題+範本)</span>
+                    </button>
+                    <button type="button" data-cn-mode="typo" class="cn-mode-btn btn-3d py-3 px-4 rounded-2xl font-black text-sm sm:text-base border-2 flex items-center justify-center gap-2">
+                        <span>✏️</span><span>易錯字守衛戰 (8題)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 國語子模式內容區 -->
+            <div id="chinese-mode-container" class="space-y-6"></div>
+        </section>
+
+        <!-- ==================== 分頁 3：🧮 數學魔王突破營（康軒版 L5～L9 精準對齊） ==================== -->
+        <section id="tab-math" class="tab-panel hidden space-y-6">
+            <!-- 頂部介紹與四個子模式切換 -->
+            <div class="bg-gradient-to-r from-sky-50 via-blue-50 to-indigo-50 border-3 border-math-border rounded-3xl p-4 sm:p-6 cute-card space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="px-3 py-0.5 rounded-full text-xs font-black bg-math-main text-white">康軒版三上 L5角・L6面積・L7除法・L8公升和毫升・L9分數</span>
+                        <h2 class="text-xl sm:text-2xl font-black text-math-dark mt-1.5 flex items-center gap-2">
+                            <span>🧮</span><span>數學魔王突破營（100% 對齊康軒課本目錄）</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-stone-600 font-bold mt-0.5">
+                            每單元上方皆附「💡 單元重點秘笈小抄」，每題首次答對立即獲得 <span class="text-amber-600 font-black">+5⭐</span>！
+                        </p>
+                    </div>
+                    <div class="bg-white border-2 border-math-border rounded-2xl px-4 py-2 text-center shrink-0">
+                        <div class="text-xs font-bold text-stone-500">數學突破進度</div>
+                        <div class="text-lg font-black text-math-dark"><span id="math-mastered-count">0</span> / <span id="math-total-q-count">30</span></div>
+                    </div>
+                </div>
+
+                <!-- 四個子模式按鈕（L7除法、L9分數、L8公升和毫升、L5角＆L6面積） -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                    <button type="button" data-math-mode="division" class="math-mode-btn btn-3d py-3 px-3 rounded-2xl font-black text-xs sm:text-sm border-2 flex items-center justify-center gap-1.5">
+                        <span>➗</span><span>L7 除法大魔王 (8題)</span>
+                    </button>
+                    <button type="button" data-math-mode="fraction" class="math-mode-btn btn-3d py-3 px-3 rounded-2xl font-black text-xs sm:text-sm border-2 flex items-center justify-center gap-1.5">
+                        <span>🍕</span><span>L9 分數特訓營 (8題)</span>
+                    </button>
+                    <button type="button" data-math-mode="capacity" class="math-mode-btn btn-3d py-3 px-3 rounded-2xl font-black text-xs sm:text-sm border-2 flex items-center justify-center gap-1.5">
+                        <span>🥛</span><span>L8 公升和毫升 (6題)</span>
+                    </button>
+                    <button type="button" data-math-mode="geometry" class="math-mode-btn btn-3d py-3 px-3 rounded-2xl font-black text-xs sm:text-sm border-2 flex items-center justify-center gap-1.5">
+                        <span>📐</span><span>L5 角＆L6 面積 (8題)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 數學子模式內容區 -->
+            <div id="math-mode-container" class="space-y-6"></div>
+        </section>
+
+        <!-- ==================== 分頁 4：🎁 集點寶藏屋 ==================== -->
+        <section id="tab-rewards" class="tab-panel hidden space-y-7">
+            <!-- 寶藏屋頂部錢包與家長共創按鈕 -->
+            <div class="bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 border-3 border-amber-300 rounded-3xl p-5 sm:p-6 cute-card">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-amber-950 flex items-center gap-2">
+                            <span>🎁</span><span>集點寶藏屋（星星兌換獎勵＋家長自訂獎勵）</span>
+                        </h2>
+                        <p class="text-sm text-stone-600 font-bold mt-1">
+                            每天認真完成任務與特訓題庫，存夠星星就能開寶箱兌換心願禮物！爸媽也能一起新增專屬獎勵喔！
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 shrink-0">
+                        <div class="bg-white border-2 border-amber-400 rounded-2xl px-4 py-2 text-center">
+                            <div class="text-xs font-bold text-stone-500">目前可用餘額</div>
+                            <div class="text-xl font-black text-amber-600">⭐ <span id="shop-wallet-stars">0</span></div>
+                        </div>
+                        <div class="bg-white border-2 border-orange-300 rounded-2xl px-4 py-2 text-center">
+                            <div class="text-xs font-bold text-stone-500">歷史累計獲得</div>
+                            <div class="text-xl font-black text-orange-500">🌟 <span id="shop-history-stars">0</span></div>
+                        </div>
+                        <button type="button" id="btn-open-add-reward" class="btn-3d px-4 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm sm:text-base border-2 border-rose-600 flex items-center gap-1.5">
+                            <span>➕</span><span>新增自訂獎勵</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 獎勵商品卡片網格 -->
+                <div id="rewards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
+            </div>
+
+            <!-- 📜 勇者兌換存摺紀錄 -->
+            <div class="bg-white border-3 border-rose-300 rounded-3xl p-5 sm:p-6 cute-card">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-xl font-black text-rose-900 flex items-center gap-2">
+                            <span>📜</span><span>勇者兌換紀錄清單</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-stone-600 font-bold mt-0.5">
+                            兌換後請爸爸媽媽幫忙實現心願，完成後點擊「蓋章實現」留下紀念印章！
+                        </p>
+                    </div>
+                    <span id="redemption-count-badge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-300 text-sm font-black">
+                        共 0 筆紀錄
+                    </span>
+                </div>
+                <div id="redemption-history-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+            </div>
+
+            <!-- ⚙️ 家長暖心加星 ＆ 安全重置區 -->
+            <div class="bg-white border-2 border-stone-300 rounded-3xl p-5 cute-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h4 class="text-base font-black text-stone-800 flex items-center gap-1.5">
+                        <span>⚙️</span><span>家長快捷鼓勵 ＆ 系統紀錄管理</span>
+                    </h4>
+                    <p class="text-xs sm:text-sm text-stone-500 font-medium">
+                        孩子字跡工整或主動複習時，可隨時發送額外星星鼓勵；若需重新開始，可使用右側重置按鈕。
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button type="button" id="btn-parent-quick-bonus" class="btn-3d px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs sm:text-sm border-2 border-amber-300">
+                        💖 家長暖心加星 (+15⭐)
+                    </button>
+                    <button type="button" id="btn-reset-all-progress" class="btn-3d px-4 py-2 rounded-xl bg-stone-100 hover:bg-red-50 text-stone-600 hover:text-red-600 font-black text-xs sm:text-sm border-2 border-stone-300 hover:border-red-300">
+                        🔄 重置學習紀錄
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="max-w-5xl mx-auto px-4 mt-12 text-center text-stone-500 text-xs sm:text-sm font-bold">
+        <p>🌈 期末勇者闖關島（1/1～1/15 加強版）｜南一版國語 L7～L12 ＆ 康軒版數學 L5～L9 三年級專屬複習挑戰 ✨ 大家一起加油喔！</p>
+    </footer>
+
+    <!-- ==================== 完整互動邏輯腳本 ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // 獨立 LocalStorage Key（v3 避免舊版資料衝突）
+            const STORAGE_KEY = 'grade3_review_island_v3';
+
+            // 直式分數 HTML 輔助函式（嚴格使用上下直式分子分母，絕不使用斜線）
+            function frac(num, den) {
+                return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+            }
+
+            // ==================== Web Audio API 輕快合成音效（零外部檔案、100%防斷線） ====================
+            let audioCtx = null;
+            function playSound(type) {
+                if (appState.muted) return;
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+                    if (!audioCtx) audioCtx = new AudioContextClass();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                    const now = audioCtx.currentTime;
+                    if (type === 'ding') {
+                        const notes = [587.33, 880]; // D5 -> A5
+                        notes.forEach((freq, i) => {
+                            const osc = audioCtx.createOscillator();
+                            const gain = audioCtx.createGain();
+                            osc.type = 'sine';
+                            osc.frequency.setValueAtTime(freq, now + i * 0.09);
+                            gain.gain.setValueAtTime(0.14, now + i * 0.09);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.22);
+                            osc.connect(gain);
+                            gain.connect(audioCtx.destination);
+                            osc.start(now + i * 0.09);
+                            osc.stop(now + i * 0.09 + 0.23);
+                        });
+                    } else if (type === 'fanfare') {
+                        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+                        notes.forEach((freq, i) => {
+                            const osc = audioCtx.createOscillator();
+                            const gain = audioCtx.createGain();
+                            osc.type = 'triangle';
+                            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                            gain.gain.setValueAtTime(0.16, now + i * 0.08);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.32);
+                            osc.connect(gain);
+                            gain.connect(audioCtx.destination);
+                            osc.start(now + i * 0.08);
+                            osc.stop(now + i * 0.08 + 0.33);
+                        });
+                    } else if (type === 'oops') {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(330, now);
+                        osc.frequency.linearRampToValueAtTime(260, now + 0.18);
+                        gain.gain.setValueAtTime(0.12, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.21);
+                    }
+                } catch (err) {
+                    // 忽略瀏覽器自動播放限制
+                }
+            }
+
+            // ==================== 勇者等級表 ====================
+            const HERO_LEVELS = [
+                { level: 1, title: '元旦啟程小書僮', minStars: 0, avatar: '🐻' },
+                { level: 2, title: '連假修煉小精靈', minStars: 120, avatar: '🐰' },
+                { level: 3, title: '修辭分數探險家', minStars: 280, avatar: '🦊' },
+                { level: 4, title: '國數雙修大勇者', minStars: 480, avatar: '🦁' },
+                { level: 5, title: '考前黃金聖騎士', minStars: 700, avatar: '🦄' },
+                { level: 6, title: '期末滿分傳說王', minStars: 950, avatar: '👑' }
+            ];
+
+            // ==================== 15 天完整闖關日程資料（1/1～1/15 100% 精準對齊課本目錄與考程） ====================
+            const SCHEDULE_DAYS = [
+                // 1/1 ~ 1/3 元旦連假黃金加強日
+                {
+                    dayId: 'd-0101',
+                    phaseTitle: '🌟 第一階段：元旦連假黃金加強營（時間充裕，集中攻克難點！）',
+                    date: '1/1 (五)',
+                    tag: '👑 元旦連假黃金加強日 Day 1',
+                    isWeekendBoost: true,
+                    isExamDay: false,
+                    jumpTarget: 'math',
+                    jumpSubMode: 'division',
+                    jumpLabel: '🚀 前往 L7 除法大魔王特訓',
+                    tasks: [
+                        { id: 't-0101-1', cat: 'chinese', badge: '國語朗讀＆修辭', text: '啟動複習！熟讀南一 L7〈最年輕的奶奶〉、L8〈魔「髮」哥哥〉，圈出課文中的「譬喻」與「擬人」句', stars: 20 },
+                        { id: 't-0101-2', cat: 'chinese', badge: '國語造句特訓', text: '課文核心句型練習：「雖然……可是……」、「一……就……」各完成 2 句造句', stars: 20 },
+                        { id: 't-0101-3', cat: 'math', badge: '數學 L7 除法', text: '康軒 L7 除法基礎：複習 7-1 除法算式（整除）與 7-2 認識餘數（牢記：餘數一定要比除數小！）', stars: 20 },
+                        { id: 't-0101-4', cat: 'math', badge: '數學 L7 直式', text: '康軒 7-3 除法直式計算：二位數除以一位數直式練習 8 題，對齊位值不馬虎', stars: 20 }
+                    ]
+                },
+                {
+                    dayId: 'd-0102',
+                    phaseTitle: '',
+                    date: '1/2 (六)',
+                    tag: '👑 元旦連假黃金加強日 Day 2',
+                    isWeekendBoost: true,
+                    isExamDay: false,
+                    jumpTarget: 'math',
+                    jumpSubMode: 'fraction',
+                    jumpLabel: '🚀 前往 L9 分數特訓營',
+                    tasks: [
+                        { id: 't-0102-1', cat: 'chinese', badge: '國語修辭偵探', text: '熟讀南一 L9〈穿白袍的醫生伯伯〉、L10〈唉呀！誤會大了〉，辨別譬喻、擬人與聽覺摹寫', stars: 20 },
+                        { id: 't-0102-2', cat: 'chinese', badge: '國語關聯詞造句', text: '練習「不但……還……」、「不是……而是……」各造 2 句通順完整的句子', stars: 20 },
+                        { id: 't-0102-3', cat: 'math', badge: '數學 7-4 除法應用', text: '突破除法應用題陷阱：分辨「全部載完最少要幾輛車（商+1）」與「最多裝滿幾盒（去尾法）」', stars: 25 },
+                        { id: 't-0102-4', cat: 'math', badge: '數學 9-1～9-2 分數', text: '康軒 L9 分數：認識「平分」與幾分之幾、幾個幾分之一合起來是多少、分子分母相同等於 1', stars: 20 },
+                        { id: 't-0102-5', cat: 'math', badge: '數學 9-3 數詞序列', text: '練習 9-3 分數數詞序列（分數接龍：往後數、往前數填缺空）並完成線上特訓', stars: 15 }
+                    ]
+                },
+                {
+                    dayId: 'd-0103',
+                    phaseTitle: '',
+                    date: '1/3 (日)',
+                    tag: '👑 元旦連假黃金加強日 Day 3',
+                    isWeekendBoost: true,
+                    isExamDay: false,
+                    jumpTarget: 'math',
+                    jumpSubMode: 'capacity',
+                    jumpLabel: '🚀 前往 L8 公升和毫升特訓',
+                    tasks: [
+                        { id: 't-0103-1', cat: 'chinese', badge: '國語易錯字', text: '精讀南一 L11〈石虎的告白〉、L12〈昆蟲的保命妙招〉，整理易錯生字（斑、占、兔、迷、逃）', stars: 20 },
+                        { id: 't-0103-2', cat: 'chinese', badge: '國語造句練習', text: '練習「為了……」、「越來越……越來越……」句型，完成線上造句積木王挑戰', stars: 20 },
+                        { id: 't-0103-3', cat: 'math', badge: '數學 8-1～8-2 容量', text: '康軒 L8 公升和毫升：認識毫升（mL）、1公升＝1000毫升（加強「3公升50毫升＝3050毫升」補0題！）', stars: 25 },
+                        { id: 't-0103-4', cat: 'math', badge: '數學 8-3 容量加減', text: '練習 8-3 容量的加減計算（幾公升幾毫升的複名數加減應用題）', stars: 20 },
+                        { id: 't-0103-5', cat: 'math', badge: '數學 9-4 分數比大小', text: '練習 9-4 同分母分數的大小比較（搭配分數條觀察誰比較大）', stars: 15 }
+                    ]
+                },
+
+                // 第二階段：平日穩紮穩打＆首波複習考
+                {
+                    dayId: 'd-0104',
+                    phaseTitle: '🌱 第二階段：平日穩紮穩打 ＆ 首波複習考（放學後精準複習）',
+                    date: '1/4 (一)',
+                    tag: '🌱 平日穩紮穩打',
+                    isWeekendBoost: false,
+                    isExamDay: false,
+                    jumpTarget: 'math',
+                    jumpSubMode: 'geometry',
+                    jumpLabel: '🚀 前往 L5 角＆L6 面積特訓',
+                    tasks: [
+                        { id: 't-0104-1', cat: 'chinese', badge: '語文天地三', text: '複習南一國語「語文天地三」（含讀寫練功房〈我最愛的一堂課〉句型「每當……總是……」与標點符號）', stars: 15 },
+                        { id: 't-0104-2', cat: 'math', badge: '數學 L5 角', text: '康軒 L5 角：複習 5-1 認識角（1頂點2邊）、5-2 角的大小比較（只看張開大小，與邊長無關！）、5-3 直角銳角鈍角、5-4 正方形與長方形', stars: 20 }
+                    ]
+                },
+                {
+                    dayId: 'd-0105',
+                    phaseTitle: '',
+                    date: '1/5 (二)',
+                    tag: '🌱 平日穩紮穩打',
+                    isWeekendBoost: false,
+                    isExamDay: false,
+                    jumpTarget: 'math',
+                    jumpSubMode: 'geometry',
+                    jumpLabel: '🚀 練習切割拼湊算面積',
+                    tasks: [
+                        { id: 't-0105-1', cat: 'chinese', badge: '語文天地四', text: '複習南一國語「語文天地四」（含讀寫練功房〈黑猩猩的守護者〉與神奇讀卡機閱讀理解）', stars: 15 },
+                        { id: 't-0105-2', cat: 'math', badge: '數學 L6 面積', text: '康軒 L6 面積：複習 6-1 認識平方公分、6-2 切割拼湊算面積（數整格＋2個半格拼成1個整格）、6-3 估估看面積有多大', stars: 20 }
+                    ]
+                },
+                {
+                    dayId: 'd-0106',
+                    phaseTitle: '',
+                    date: '1/6 (三)',
+                    tag: '🎯 考前衝刺夜（明日複習考：國 L7-9 卷）',
+                    isWeekendBoost: false,
+                    isExamDay: false,
+                    jumpTarget: 'chinese',
+                    jumpSubMode: 'rhetoric',
+                    jumpLabel: '🚀 前往國語修辭與造句特訓',
+                    tasks: [
+                        { id: 't-0106-1', cat: 'chinese', badge: '國 L7-9 字詞', text: '熟讀國 L7～L9 生字部首、多音字與語詞（重點檢查：斑點、皺紋、籃框、手舞足蹈）', stars: 20 },
+                        { id: 't-0106-2', cat: 'chinese', badge: '國 L7-9 修辭造句', text: '複習 L7～L9 課文修辭（譬喻、擬人、摹寫）與造句範本，信心迎戰明日考卷！', stars: 15 }
+                    ]
+                },
+                {
+                    dayId: 'd-0107',
+                    phaseTitle: '',
+                    date: '1/7 (四)',
+                    tag: '📝 複習考：國 L7-9 卷（明日考：數 L8-9 卷）',
+                    isWeekendBoost: false,
+                    isExamDay: true,
+                    jumpTarget: 'math',
+                    jumpSubMode: 'fraction',
+                    jumpLabel: '🚀 衝刺 L8 容量 ＆ L9 分數',
+                    tasks: [
+                        { id: 't-0107-1', cat: 'chinese', badge: '訂正任務', text: '確實訂正今日「國 L7-9 卷」錯題，把寫錯的國字或句型再練一次', stars: 15 },
+                        { id: 't-0107-2', cat: 'math', badge: '衝刺數 L8 容量', text: '備戰明日數 L8-9 卷：專攻 L8 公升和毫升（1L＝1000mL 補0陷阱、容量複名數加減）', stars: 20 },
+                        { id: 't-0107-3', cat: 'math', badge: '衝刺數 L9 分數', text: '專攻 L9 分數：平分概念、幾分之幾、9-3 分數數詞序列接龍、9-4 同分母分數比大小', stars: 20 }
+                    ]
+                },
+                {
+                    dayId: 'd-0108',
+                    phaseTitle: '',
+                    date: '1/8 (五)',
+                    tag: '📝 複習考：數 L8-9 卷',
+                    isWeekendBoost: false,
+                    isExamDay: true,
+                    jumpTarget: 'math',
+                    jumpSubMode: 'capacity',
+                    jumpLabel: '🚀 回顧 L8-9 題庫加深印象',
+                    tasks: [
+                        { id: 't-0108-1', cat: 'math', badge: '訂正任務', text: '確實訂正今日「數 L8-9 卷」，把錯題的單位換算與分數大小比較徹底弄懂', stars: 20 },
+                        { id: 't-0108-2', cat: 'chinese', badge: '週末暖身', text: '朗讀國 L10～L12 課文一遍，為週末總複習暖身', stars: 15 }
+                    ]
+                },
+
+                // 第三階段：考前超級週末加強日
+                {
+                    dayId: 'd-0109',
+                    phaseTitle: '🔥 第三階段：考前超級週末加強營（備戰週一雙科全範圍大卷！）',
+                    date: '1/9 (六)',
+                    tag: '👑 考前超級週末加強日 Day 1',
+                    isWeekendBoost: true,
+                    isExamDay: false,
+                    jumpTarget: 'chinese',
+                    jumpSubMode: 'sentence',
+                    jumpLabel: '🚀 打開造句積木王＆範本庫',
+                    tasks: [
+                        { id: 't-0109-1', cat: 'chinese', badge: '國語造句總整理', text: '南一 L7～L12 六大必考造句積木總複習（雖然…可是…／不但…還…／不是…而是…／每當…總是…）', stars: 25 },
+                        { id: 't-0109-2', cat: 'chinese', badge: '國語修辭總整理', text: '完成網站「修辭小偵探」8 題全對挑戰，熟記譬喻、擬人、設問與聽覺摹寫', stars: 20 },
+                        { id: 't-0109-3', cat: 'math', badge: '數學 L5 角特訓', text: '康軒 L5 角：拿三角板比直角、分辨銳角與鈍角、熟記正方形與長方形的邊角特性', stars: 20 },
+                        { id: 't-0109-4', cat: 'math', badge: '數學 L6 面積特訓', text: '康軒 L6 面積：練習方格紙點數整格與「切割拼湊（2個半格＝1個整格）」算平方公分', stars: 20 },
+                        { id: 't-0109-5', cat: 'math', badge: '數學 L7 除法大特訓', text: '康軒 L7 除法：直式除法與「餘數＜除數」、「商+1 vs 去尾法」文字應用題特訓', stars: 25 }
+                    ]
+                },
+                {
+                    dayId: 'd-0110',
+                    phaseTitle: '',
+                    date: '1/10 (日)',
+                    tag: '👑 考前超級週末加強日 Day 2（明日考：國 L7-12 卷、數 L5-9 卷）',
+                    isWeekendBoost: true,
+                    isExamDay: false,
+                    jumpTarget: 'math',
+                    jumpSubMode: 'division',
+                    jumpLabel: '🚀 前往數學 L5～L9 魔王營總闖關',
+                    tasks: [
+                        { id: 't-0110-1', cat: 'math', badge: '數 L5-L7 模擬', text: '康軒數學 L5 角、L6 面積、L7 除法重點觀念與線上題庫闖關', stars: 25 },
+                        { id: 't-0110-2', cat: 'math', badge: '數 L8-L9 模擬', text: '康軒數學 L8 公升和毫升、L9 分數（幾分之幾、數詞序列、大小比較）模擬演練', stars: 25 },
+                        { id: 't-0110-3', cat: 'chinese', badge: '國 L7-L12 字詞成語', text: '南一國語 L7～L12 生字、語詞、成語與語文天地三、四重點總整理', stars: 20 },
+                        { id: 't-0110-4', cat: 'chinese', badge: '國 L7-L12 課文理解', text: '複習 L7～L12 各課主旨大意（奶奶的活力、魔髮哥哥、醫生伯伯、動物誤會、石虎保育、昆蟲保命）', stars: 20 },
+                        { id: 't-0110-5', cat: 'both', badge: '錯題清零', text: '翻開習作與考卷，把曾經寫錯的題目重新遮住答案算一遍、寫一遍', stars: 20 }
+                    ]
+                },
+
+                // 第四階段：考前決戰週＆期末評量
+                {
+                    dayId: 'd-0111',
+                    phaseTitle: '🏆 第四階段：考前決戰週 ＆ 期末評量（精準對焦隔日考科！）',
+                    date: '1/11 (一)',
+                    tag: '📝 複習考：國 L7-12 卷、數 L5-9 卷（明日考：國聽寫、社 L3-4 卷）',
+                    isWeekendBoost: false,
+                    isExamDay: true,
+                    jumpTarget: 'chinese',
+                    jumpSubMode: 'typo',
+                    jumpLabel: '🚀 複習國語難詞與易錯字',
+                    tasks: [
+                        { id: 't-0111-1', cat: 'both', badge: '雙科考卷訂正', text: '確實訂正今日「國 L7-12 卷」與「數 L5-9 卷」兩張大考卷，找出小弱點立刻補起來', stars: 20 },
+                        { id: 't-0111-2', cat: 'chinese', badge: '備戰聽寫＆社會', text: '準備明日「國 L7-12 語詞成語聽寫」重點難詞練習（溫馨提醒：明日還有社 L3-4 卷喔！）', stars: 20 }
+                    ]
+                },
+                {
+                    dayId: 'd-0112',
+                    phaseTitle: '',
+                    date: '1/12 (二)',
+                    tag: '📝 複習考：國 L7-12 語詞成語聽寫、社 L3-4 卷（明日考：國改錯卷）',
+                    isWeekendBoost: false,
+                    isExamDay: true,
+                    jumpTarget: 'chinese',
+                    jumpSubMode: 'typo',
+                    jumpLabel: '🚀 挑戰「易錯字守衛戰」滿分',
+                    tasks: [
+                        { id: 't-0112-1', cat: 'chinese', badge: '備戰改錯卷', text: '準備明日「國 L7-12 改錯卷」：專攻同音異字與形近字（斑/班、籃/藍、蹈/稻、腦/惱、兔/免、占/站、迷/謎、逃/跳）', stars: 25 },
+                        { id: 't-0112-2', cat: 'chinese', badge: '線上滿分挑戰', text: '完成網站「國語特訓營－易錯字守衛戰」8 題滿分過關！', stars: 15 }
+                    ]
+                },
+                {
+                    dayId: 'd-0113',
+                    phaseTitle: '',
+                    date: '1/13 (三)',
+                    tag: '📝 複習考：國 L7-12 改錯卷（🌟 明日 期末評量 Day 1！）',
+                    isWeekendBoost: false,
+                    isExamDay: true,
+                    jumpTarget: 'chinese',
+                    jumpSubMode: 'sentence',
+                    jumpLabel: '🚀 最後巡禮國語修辭與造句',
+                    tasks: [
+                        { id: 't-0113-1', cat: 'chinese', badge: '期末國語鎖定', text: '🌟 鎖定期末考範圍「國語 L7～L11（含語文天地三、四）」（特別提醒：期末考國語是 L7～L11，不含 L12 喔！）', stars: 25 },
+                        { id: 't-0113-2', cat: 'both', badge: '多科檢查＆早睡', text: '檢查自然 L3-L4、英語 U3-U4 & Review 2 以及明日社 L1.2 卷；收拾好鉛筆橡皮擦與三角板，早點睡覺！', stars: 20 }
+                    ]
+                },
+                {
+                    dayId: 'd-0114',
+                    phaseTitle: '',
+                    date: '1/14 (四)',
+                    tag: '🏆 期末評量 Day 1（國語 L7～L11、自然、英語 ／ 社 L1.2 卷）',
+                    isWeekendBoost: false,
+                    isExamDay: true,
+                    jumpTarget: 'math',
+                    jumpSubMode: 'division',
+                    jumpLabel: '🚀 數學 L5～L9 考前總巡禮',
+                    tasks: [
+                        { id: 't-0114-1', cat: 'math', badge: '幾何與容量巡禮', text: '全力衝刺明日數學期末考！最後巡禮：L5 角與正方形長方形、L6 切割拼湊算面積、L8 公升毫升加減與補0', stars: 25 },
+                        { id: 't-0114-2', cat: 'math', badge: '除法與分數巡禮', text: '最後巡禮：L7 除法直式與餘數應用題（商+1 vs 去尾）、L9 分數數詞序列與同分母大小比較', stars: 25 }
+                    ]
+                },
+                {
+                    dayId: 'd-0115',
+                    phaseTitle: '',
+                    date: '1/15 (五)',
+                    tag: '🏆 期末評量 Day 2（數學 L5～L9 終極決戰！）',
+                    isWeekendBoost: false,
+                    isExamDay: true,
+                    jumpTarget: 'rewards',
+                    jumpLabel: '🎁 前往集點寶藏屋開寶箱換禮物！',
+                    tasks: [
+                        { id: 't-0115-1', cat: 'math', badge: '堅持到底', text: '細心完成數學期末考！寫完檢查：直式有沒有對齊、餘數有沒有比除數小、單位有沒有寫對！', stars: 30 },
+                        { id: 't-0115-2', cat: 'both', badge: '開寶箱慶功', text: '恭喜完成 15 天期末勇者大挑戰！到「集點寶藏屋」開寶箱兌換心願獎勵！', stars: 25 }
+                    ]
+                }
+            ];
+
+            // ==================== 分頁 2：國語難點特訓營題庫（南一三上 L7～L12） ====================
+            const CN_RHETORIC_QUESTIONS = [
+                {
+                    id: 'cn-rh-1',
+                    lesson: 'L7 最年輕的奶奶',
+                    qHtml: '「有時，我把奶奶手上的斑點當成星星，連出奇特的星座；把皺紋當成群山，連出一條藏寶路線。」請問這句話把斑點比作星星、皺紋比作群山，是什麼修辭？',
+                    options: ['譬喻修辭', '設問修辭', '聽覺摹寫'],
+                    answer: 0,
+                    exp: '利用豐富想像力，把奶奶手背上的「斑點」比喻成「星星」、「皺紋」比喻成「群山」，這是超棒的「譬喻修辭」喔！'
+                },
+                {
+                    id: 'cn-rh-2',
+                    lesson: 'L8 魔「髮」哥哥',
+                    qHtml: '「打輸了？一定是那顆球有近視眼，所以總是對不準籃框，對不對？」請問把「籃球」說成「有近視眼」，使用了哪一種修辭？',
+                    options: ['擬人（轉化）修辭', '排比修辭', '視覺摹寫'],
+                    answer: 0,
+                    exp: '籃球是沒有生命的物品，魔「髮」哥哥幽默地把籃球當作「人」一樣會近視，這是生動有趣的「擬人（轉化）修辭」！'
+                },
+                {
+                    id: 'cn-rh-3',
+                    lesson: 'L9 穿白袍的醫生伯伯',
+                    qHtml: '「醫生伯伯，穿著白袍，像雲一樣白；戴上聽筒，像啄木鳥，準備抓蟲。」請問這段詩句使用了哪一種修辭？',
+                    options: ['設問修辭', '譬喻修辭', '聽覺摹寫'],
+                    answer: 1,
+                    exp: '句子裡有明顯的喻詞「像」，把白袍比喻成白雲、戴聽筒看診的醫生比喻成抓蟲的啄木鳥，屬於「譬喻修辭」！'
+                },
+                {
+                    id: 'cn-rh-4',
+                    lesson: 'L9 穿白袍的醫生伯伯',
+                    qHtml: '「病毒在我的身體裡辦運動會，開心的手舞足蹈，又跑又跳。」請問這句話使用了哪一種修辭？',
+                    options: ['譬喻修辭', '擬人（轉化）修辭', '排比修辭'],
+                    answer: 1,
+                    exp: '病毒不會真的「辦運動會」或開心地「手舞足蹈」，作者把病毒當成調皮的小朋友來寫，屬於「擬人（轉化）修辭」！'
+                },
+                {
+                    id: 'cn-rh-5',
+                    lesson: 'L9 穿白袍的醫生伯伯',
+                    qHtml: '「仔細聽，輕輕敲：ㄎㄡ ㄎㄡ ㄎㄡ！……我的心跳，ㄆㄨ ㄊㄨㄥ！ㄆㄨ ㄊㄨㄥ！」詩句中模仿敲擊聲與心跳聲，屬於哪一種感官摹寫？',
+                    options: ['視覺摹寫', '嗅覺摹寫', '聽覺摹寫（類疊擬聲）'],
+                    answer: 2,
+                    exp: '「ㄎㄡ ㄎㄡ ㄎㄡ」和「ㄆㄨ ㄊㄨㄥ！ㄆㄨ ㄊㄨㄥ！」都是耳朵聽見的聲音，讓你讀起來像親耳聽到一樣，這是「聽覺摹寫」！'
+                },
+                {
+                    id: 'cn-rh-6',
+                    lesson: 'L12 昆蟲的保命妙招',
+                    qHtml: '「昆蟲會演戲嗎？會的。甲蟲類的昆蟲就經常一動也不動。」像這樣先提出問題、接著自己回答，叫作什麼修辭？',
+                    options: ['設問修辭（提問）', '譬喻修辭', '排比修辭'],
+                    answer: 0,
+                    exp: '先問「昆蟲會演戲嗎？」引起讀者的好奇心，再自己回答「會的」，這是「設問修辭」中的自問自答（提問）！'
+                },
+                {
+                    id: 'cn-rh-7',
+                    lesson: 'L11 石虎的告白',
+                    qHtml: '「我的家人和好友在穿越馬路時，被車撞倒了；穿過山林時，被可怕的夾子夾傷了；享用『雞肉沙西米』時，被毒死了。」連續用三個結構相似的句子排列，是什麼修辭？',
+                    options: ['設問修辭', '排比修辭', '譬喻修辭'],
+                    answer: 1,
+                    exp: '用三個結構相似、語氣一致的句子排在一起增強情感，讓大家深刻體會石虎面臨的生存危機，這就是「排比修辭」！'
+                },
+                {
+                    id: 'cn-rh-8',
+                    lesson: 'L12 昆蟲的保命妙招',
+                    qHtml: '「竹節蟲常假裝自己是樹枝，是玩捉迷藏的高手。」請問把竹節蟲當成人來寫，是什麼修辭？',
+                    options: ['擬人（轉化）修辭', '設問修辭', '聽覺摹寫'],
+                    answer: 0,
+                    exp: '「假裝」和「玩捉迷藏的高手」都是形容人的行為，用來描寫竹節蟲，屬於「擬人（轉化）修辭」喔！'
+                }
+            ];
+
+            const CN_SENTENCE_QUIZ = [
+                {
+                    id: 'cn-sn-1',
+                    lesson: '對應 L7 句型',
+                    qHtml: '「（　　）奶奶說自己老了，（　　）在我心中，她充滿活力和創意，是全世界最年輕的奶奶！」空格應填入哪組詞？',
+                    options: ['雖然……可是……', '因為……所以……', '一……就……'],
+                    answer: 0,
+                    exp: '前後兩句意思出現轉折（奶奶說自己老了 vs 在我心中最年輕有活力），要用「雖然……可是……」最通順！'
+                },
+                {
+                    id: 'cn-sn-2',
+                    lesson: '對應 L7 句型',
+                    qHtml: '「奶奶（　　）起床，雙手（　　）在銀髮上又梳又夾。」形容兩個動作緊接著發生，應填入哪組詞？',
+                    options: ['不是……而是……', '一……就……', '雖然……可是……'],
+                    answer: 1,
+                    exp: '「一……就……」用來表示第一個動作剛發生，第二個動作馬上緊接著進行！'
+                },
+                {
+                    id: 'cn-sn-3',
+                    lesson: '對應 L10 句型',
+                    qHtml: '「豬（　　）有極好的記憶力和方向感，（　　）喜歡聽音樂，也是游泳高手呢！」應填入哪組關聯詞？',
+                    options: ['不但……還……', '不是……而是……', '雖然……可是……'],
+                    answer: 0,
+                    exp: '「不但……還……」是遞進句型，表示除了前面的優點之外，更有後面的厲害本領！'
+                },
+                {
+                    id: 'cn-sn-4',
+                    lesson: '對應 L10 句型',
+                    qHtml: '「看到豬在泥巴裡打滾，（　　）牠不愛乾淨，（　　）要防止被蟲子咬呵！」澄清誤會時應填入哪組詞？',
+                    options: ['一……就……', '不但……還……', '不是……而是……'],
+                    answer: 2,
+                    exp: '先否定錯誤的誤會「不愛乾淨」，再說明真正原因「防止被蟲子咬」，一定要用「不是……而是……」喔！'
+                },
+                {
+                    id: 'cn-sn-5',
+                    lesson: '對應 L12 句型',
+                    qHtml: '「（　　）找到逃命的機會，昆蟲會用各種高明的演技來保命。」表示行動的目的，空格應填入什麼？',
+                    options: ['可是', '為了', '雖然'],
+                    answer: 1,
+                    exp: '前面說明「目的」（找到逃命的機會），後面說明「做法」（用演技保命），所以開頭用「為了」！'
+                },
+                {
+                    id: 'cn-sn-6',
+                    lesson: '對應語文天地・讀寫練功房1',
+                    qHtml: '「（　　）我完成一件作品時，都有滿滿的成就感，（　　）迫不及待的想和家人分享。」應填入哪組詞？',
+                    options: ['每當……總是……', '不是……而是……', '雖然……可是……'],
+                    answer: 0,
+                    exp: '出自讀寫練功房〈我最愛的一堂課〉：「每當……總是……」用來表達每次遇到這個時刻，都會有相同的美好心情與習慣！'
+                },
+                {
+                    id: 'cn-sn-7',
+                    lesson: '對應語文天地・讀寫練功房1',
+                    qHtml: '「藝術課實在豐富又有趣！（　　）畫畫外，（　　）捏紙黏土、做卡片等課程。」應填入哪組詞？',
+                    options: ['不是……而是……', '除了……還有……', '雖然……可是……'],
+                    answer: 1,
+                    exp: '「除了……還有……」表示在舉出的項目之外，還包含其他豐富有趣的內容！'
+                }
+            ];
+
+            const CN_SENTENCE_CARDS = [
+                {
+                    id: 'cn-card-1',
+                    pattern: '不但……還……',
+                    source: 'L10 唉呀！誤會大了',
+                    formula: '【造句公式】同一個主角，「不但＋（第一個好表現）」，更進一步「還＋（更棒的第二個表現）」。',
+                    ex1: '姐姐不但把自己的書桌整理得乾乾淨淨，還主動幫忙媽媽掃地。',
+                    ex2: '這本動物圖鑑不但有清楚的彩色照片，還介紹了許多昆蟲保命的小祕密。'
+                },
+                {
+                    id: 'cn-card-2',
+                    pattern: '雖然……可是……',
+                    source: 'L7 最年輕的奶奶',
+                    formula: '【造句公式】先寫一個「困難或表面情況」，後半句轉折寫出「跟預想相反的努力或結果」。',
+                    ex1: '雖然這道數學除法應用題有點長，可是我耐心讀題畫圖，最後還是算對了！',
+                    ex2: '雖然奶奶的頭髮已經白了，可是她每天充滿活力，是全家最年輕的大藝術家。'
+                },
+                {
+                    id: 'cn-card-3',
+                    pattern: '一……就……',
+                    source: 'L7 最年輕的奶奶',
+                    formula: '【造句公式】「一＋（發生第一個動作）」，馬上緊接著「就＋（發生第二個反應）」。',
+                    ex1: '下課鐘聲一響，同學們就開心的拿著籃球跑到操場運動。',
+                    ex2: '妹妹一聽到輕快的音樂，就開心的跟著節奏手舞足蹈。'
+                },
+                {
+                    id: 'cn-card-4',
+                    pattern: '不是……而是……',
+                    source: 'L10 唉呀！誤會大了',
+                    formula: '【造句公式】澄清誤會專用！「不是＋（別人誤以為的原因）」，「而是＋（真正的事實或原因）」。',
+                    ex1: '北極熊的毛根本不是白色的，而是透明的！',
+                    ex2: '這次接力賽拿到第一名，不是我一個人的功勞，而是全班團結合作的成果。'
+                },
+                {
+                    id: 'cn-card-5',
+                    pattern: '為了……',
+                    source: 'L12 昆蟲的保命妙招',
+                    formula: '【造句公式】「為了＋（想達成的目標）」，後半句寫出「主角採取的認真行動」。',
+                    ex1: '為了在期末評量拿到好成績，我從元旦連假就開始每天認真複習。',
+                    ex2: '為了保護瀕臨絕種的石虎，大家開車經過山林馬路時都會放慢速度。'
+                },
+                {
+                    id: 'cn-card-6',
+                    pattern: '每當……總是……',
+                    source: '語文天地・讀寫練功房1',
+                    formula: '【造句公式】「每當＋（某個特定時刻或情境）」，主角「總是＋（一定會出現的表現或心情）」。',
+                    ex1: '每當我遇到不懂的國字時，總是會主動翻開字典查清楚部首和造詞。',
+                    ex2: '每當全家人一起去公園野餐時，弟弟總是開心得合不攏嘴。'
+                }
+            ];
+
+            const CN_TYPO_QUESTIONS = [
+                {
+                    id: 'cn-ty-1',
+                    lesson: 'L7 最年輕的奶奶',
+                    qHtml: '「奶奶的手背上有好多<span class="text-rose-600 underline decoration-wavy">班</span>點和皺紋。」請問畫線處的錯字應該改成哪一個字？',
+                    options: ['斑（文部）', '般（舟部）', '搬（手部）'],
+                    answer: 0,
+                    exp: '手背上的點點與石虎尾巴上的點點，都是中間「文部」的「斑點」；上學的「三年一班」才是「班」喔！'
+                },
+                {
+                    id: 'cn-ty-2',
+                    lesson: 'L8 魔「髮」哥哥',
+                    qHtml: '「今天打球輸了，因為總是對不準<span class="text-rose-600 underline decoration-wavy">藍</span>框。」請問畫線處應該改成哪一個字？',
+                    options: ['蘭（艸部）', '籃（竹部）', '攔（手部）'],
+                    answer: 1,
+                    exp: '以前的球框是用竹籃子做的，所以「籃球、籃框」上方一定要寫竹字頭的「籃」；天空「藍色」才是艸字頭！'
+                },
+                {
+                    id: 'cn-ty-3',
+                    lesson: 'L9 穿白袍的醫生伯伯',
+                    qHtml: '「病毒在身體裡開心的手舞足<span class="text-rose-600 underline decoration-wavy">稻</span>，又跑又跳。」請問畫線處應該改成哪一個字？',
+                    options: ['道（辵部）', '滔（水部）', '蹈（足部）'],
+                    answer: 2,
+                    exp: '「手舞足蹈」的「足」是指腳，雙腳開心地跳動，所以要用「足部」的「蹈」；田裡的「稻米」才是禾部！'
+                },
+                {
+                    id: 'cn-ty-4',
+                    lesson: 'L10 唉呀！誤會大了',
+                    qHtml: '「呆頭呆<span class="text-rose-600 underline decoration-wavy">惱</span>可能是很多人對豬的第一印象。」請問畫線處應該改成哪一個字？',
+                    options: ['腦（肉/月部）', '瑙（玉部）', '不用改，原本就對'],
+                    answer: 0,
+                    exp: '頭腦是身體器官的一部分，所以「呆頭呆腦、腦海」左邊是肉部（寫作月）；心情「煩惱」才是心部喔！'
+                },
+                {
+                    id: 'cn-ty-5',
+                    lesson: 'L11 石虎的告白',
+                    qHtml: '「山林裡還住著穿山甲、野<span class="text-rose-600 underline decoration-wavy">免</span>等動物。」請問畫線處漏掉了什麼，應該改成哪個字？',
+                    options: ['晚（日部）', '兔（別漏掉最後一點！）', '勉（力部）'],
+                    answer: 1,
+                    exp: '寫「野兔、白兔」時，千萬別忘記右下角那一點（就像小兔子短短的尾巴），少了一點就變成「免費」的「免」囉！'
+                },
+                {
+                    id: 'cn-ty-6',
+                    lesson: 'L11 石虎的告白',
+                    qHtml: '「越來越多的人類把石虎的家園<span class="text-rose-600 underline decoration-wavy">站</span>為己有。」依據南一課本標準字，應該改成哪一個字？',
+                    options: ['占（占為己有）', '戰（戈部）', '貼（貝部）'],
+                    answer: 0,
+                    exp: '南一課本第十一課標準字：「把我們的家園『占』為己有」，直接寫卜部的「占」，不是車站的「站」喔！'
+                },
+                {
+                    id: 'cn-ty-7',
+                    lesson: 'L12 昆蟲的保命妙招',
+                    qHtml: '「竹節蟲常假裝自己是樹枝，是玩捉<span class="text-rose-600 underline decoration-wavy">謎</span>藏的高手。」請問畫線處應該改成哪一個字？',
+                    options: ['米（米部）', '迷（辵部：捉迷藏）', '咪（口部）'],
+                    answer: 1,
+                    exp: '「捉迷藏」是躲起來讓人找不到方向，要用辵部（辶）的「迷」；元宵節「猜謎語」才是言部的「謎」！'
+                },
+                {
+                    id: 'cn-ty-8',
+                    lesson: 'L12 昆蟲的保命妙招',
+                    qHtml: '「椿象會在敵人接近時放出難聞的氣體，讓敵人聞風而<span class="text-rose-600 underline decoration-wavy">挑</span>。」請問畫線處應該改成哪一個字？',
+                    options: ['跳（足部）', '桃（木部）', '逃（辵部：聞風而逃）'],
+                    answer: 2,
+                    exp: '一聞到臭味就趕快逃跑，叫作「聞風而逃」，要用辵部（辶）的「逃」喔！'
+                }
+            ];
+
+            // ==================== 分頁 3：數學魔王突破營題庫（100% 嚴格對齊康軒三上 L5～L9 課本目錄，零超綱！） ====================
+
+            // 1. 第七單元（L7）：除法（7-1整除、7-2認識餘數、7-3除法直式計算、7-4除法應用）
+            const MATH_DIVISION_QUESTIONS = [
+                {
+                    id: 'ma-dv-1',
+                    tag: '7-1 除法算式（整除）',
+                    qHtml: '老師把 36 張色紙平分給 4 組小朋友，剛好分完沒有剩下，請問每一組可以分到幾張色紙？餘數是多少？',
+                    options: ['每組 8 張，餘數是 4', '每組 9 張，餘數是 0（整除！）', '每組 6 張，餘數是 0'],
+                    answer: 1,
+                    expHtml: '想四的乘法：<b>4 × 9 ＝ 36</b>，所以 <b>36 ÷ 4 ＝ 9 … 0</b>！像這樣剛好分完、餘數是 0 的情況，就叫作<b>「整除」</b>喔！'
+                },
+                {
+                    id: 'ma-dv-2',
+                    tag: '7-2 認識餘數（核心必考）',
+                    qHtml: '在有餘數的除法算式「□ ÷ 6 ＝ 8 … ☆」中，請問餘數「☆」最大可能是多少？',
+                    options: ['5', '6', '7'],
+                    answer: 0,
+                    expHtml: '<b>7-2 黃金鐵律：餘數一定要比除數小！</b><br>這題的除數是 <b>6</b>，比 6 小的數有 5、4、3、2、1、0，所以餘數最大只能是 <b>5</b>（如果剩 6 個，每組就還可以再多分 1 個囉）！'
+                },
+                {
+                    id: 'ma-dv-3',
+                    tag: '7-3 除法直式計算',
+                    qHtml: '用直式計算「53 ÷ 7」，算出來的「商」和「餘數」分別是多少？',
+                    options: ['商是 6，餘數是 11', '商是 7，餘數是 4', '商是 8，餘數是 3'],
+                    answer: 1,
+                    expHtml: '想七的乘法：7 × 7 ＝ 49，7 × 8 ＝ 56（超過 53 不行！）。<br>所以商是 <b>7</b>，53 － 49 ＝ <b>4</b>（檢查餘數 4 ＜ 除數 7 ✅），答案是商為 <b>7</b>、餘數為 <b>4</b>！'
+                },
+                {
+                    id: 'ma-dv-4',
+                    tag: '7-3 二位數除以一位數直式',
+                    qHtml: '農夫採收了 74 顆橘子，每 8 顆裝成一袋，請問商是多少？還剩下幾顆？',
+                    options: ['商是 9，剩 2 顆', '商是 8，剩 10 顆', '商是 9，剩 4 顆'],
+                    answer: 0,
+                    expHtml: '列式：<b>74 ÷ 8 ＝ 9 … 2</b>（因為 8 × 9 ＝ 72，74 － 72 ＝ 2，餘數 2 ＜ 8 ✅），所以商是 <b>9</b>，還剩下 <b>2 顆</b>！'
+                },
+                {
+                    id: 'ma-dv-5',
+                    tag: '7-4 除法應用（商＋1 搭車問題）',
+                    qHtml: '三年二班有 35 位師生要去搭天鵝船，每艘天鵝船最多只能坐 4 人，請問「最少」要租幾艘天鵝船，才能讓所有人同時都坐上船？',
+                    options: ['8 艘', '9 艘', '10 艘'],
+                    answer: 1,
+                    expHtml: '步驟一：<b>35 ÷ 4 ＝ 8（艘）… 3（人）</b><br>步驟二（關鍵陷阱！）：剩下的 <b>3 個人</b>不能留在岸上乾瞪眼呀！也要再租 1 艘船給他們坐，所以 <b>8 ＋ 1 ＝ 9（艘）</b>！'
+                },
+                {
+                    id: 'ma-dv-6',
+                    tag: '7-4 除法應用（去尾法裝盒問題）',
+                    qHtml: '蛋糕店烤好了 50 顆泡芙，每 6 顆裝滿一盒出售，請問「最多」可以裝滿幾盒？',
+                    options: ['8 盒', '9 盒', '7 盒'],
+                    answer: 0,
+                    expHtml: '步驟一：<b>50 ÷ 6 ＝ 8（盒）… 2（顆）</b><br>步驟二（關鍵判斷！）：題目問「裝滿幾盒」，剩下的 <b>2 顆</b>不夠裝滿第 9 盒，所以最多只能裝滿 <b>8 盒</b>！'
+                },
+                {
+                    id: 'ma-dv-7',
+                    tag: '7-4 除法應用（去尾法買東西）',
+                    qHtml: '一枝自動鉛筆賣 9 元，小飛帶了 65 元，請問他「最多」可以買幾枝自動鉛筆？還剩下幾元？',
+                    options: ['最多買 8 枝，不夠 7 元', '最多買 7 枝，還剩 2 元', '最多買 6 枝，還剩 11 元'],
+                    answer: 1,
+                    expHtml: '列式：<b>65 ÷ 9 ＝ 7（枝）… 2（元）</b>（因為 9 × 7 ＝ 63，65 － 63 ＝ 2）。剩下的 <b>2 元</b>不夠買第 8 枝，所以最多買 <b>7 枝</b>，還剩 <b>2 元</b>！'
+                },
+                {
+                    id: 'ma-dv-8',
+                    tag: '7-2 ＆ 7-3 直式除錯檢查',
+                    qHtml: '小熊寫除法直式算出「47 ÷ 5 ＝ 8 … 7」，請問小熊哪裡算錯了？正確答案是多少？',
+                    options: [
+                        '沒算錯，因為 5 × 8 ＋ 7 剛好等於 47',
+                        '餘數 7 比除數 5 還大！代表商太小了，正確是 47 ÷ 5 ＝ 9 … 2',
+                        '正確答案應該是 47 ÷ 5 ＝ 9 … 3'
+                    ],
+                    answer: 1,
+                    expHtml: '檢查除法時，第一眼一定要看餘數！<b>餘數 7 比除數 5 還大</b>，表示還可以再分 1 次。正確直式是 5 × 9 ＝ 45，47 － 45 ＝ 2，也就是 <b>47 ÷ 5 ＝ 9 … 2</b>！'
+                }
+            ];
+
+            // 2. 第九單元（L9）：分數（9-1幾分之幾(一)、9-2幾分之幾(二)、9-3分數數詞序列、9-4分數的大小比較；嚴格不出現分數加減算式！）
+            const MATH_FRACTION_QUESTIONS = [
+                {
+                    id: 'ma-fr-1',
+                    tag: '9-1 幾分之幾（一）：平分觀念',
+                    unequalDemo: true,
+                    qHtml: `爸爸把 1 張蔥油餅隨便切成「大大小小不一樣」的 4 塊，弟弟吃了最大的一塊，可以說弟弟吃了 ${frac(1, 4)} 張蔥油餅嗎？`,
+                    options: [
+                        `可以，因為切成了 4 塊、吃了 1 塊`,
+                        `不可以！因為沒有「平分」成一樣大，不能用 ${frac(1, 4)} 表示`,
+                        `應該說吃了 ${frac(2, 4)} 張`
+                    ],
+                    answer: 1,
+                    expHtml: `9-1 最重要的基礎：分數一定要建立在<b>「平分（每一份一樣大）」</b>的前提下！沒有平分，就不能用幾分之幾來表示喔！`
+                },
+                {
+                    id: 'ma-fr-2',
+                    tag: '9-1 幾分之幾（一）：分母與分子',
+                    barParts: 8,
+                    barFilled: 3,
+                    barColor: '#F59E0B',
+                    qHtml: `把 1 條蜂蜜蛋糕「平分成 8 塊」，小兔吃了其中的 3 塊，請問小兔吃了幾分之幾條蜂蜜蛋糕？`,
+                    options: [
+                        `${frac(3, 8)} 條（讀作八分之三）`,
+                        `${frac(8, 3)} 條（讀作三分之八）`,
+                        `${frac(3, 5)} 條（讀作五分之三）`
+                    ],
+                    answer: 0,
+                    expHtml: `平分成 <b>8 份</b>，分母寫在橫線下面（8）；其中的 <b>3 份</b>，分子寫在橫線上面（3），寫作 ${frac(3, 8)} 條，讀作<b>「八分之三」</b>！`
+                },
+                {
+                    id: 'ma-fr-3',
+                    tag: '9-2 幾分之幾（二）：幾個幾分之一',
+                    barParts: 9,
+                    barFilled: 7,
+                    barColor: '#10B981',
+                    qHtml: `「7 個 ${frac(1, 9)} 張色紙」合起來是幾分之幾張色紙？`,
+                    options: [
+                        `${frac(1, 7)} 張`,
+                        `${frac(9, 7)} 張`,
+                        `${frac(7, 9)} 張`
+                    ],
+                    answer: 2,
+                    expHtml: `1 個 ${frac(1, 9)} 是九分之一，2 個 ${frac(1, 9)} 是 ${frac(2, 9)}……所以 <b>7 個 ${frac(1, 9)} 合起來就是 ${frac(7, 9)} 張</b>！`
+                },
+                {
+                    id: 'ma-fr-4',
+                    tag: '9-2 幾分之幾（二）：整數 1 的等值分數',
+                    barParts: 6,
+                    barFilled: 6,
+                    barColor: '#EF4444',
+                    qHtml: `媽媽把 1 個圓形披薩平分成 6 片，全家人一起把「6 片全部吃光光」，是吃了幾個披薩？用分數怎麼記？`,
+                    options: [
+                        `吃了 1 個披薩，也就是 ${frac(6, 6)} 個披薩！`,
+                        `吃了 1 個披薩，也就是 ${frac(1, 6)} 個披薩`,
+                        `吃了 6 個披薩`
+                    ],
+                    answer: 0,
+                    expHtml: `平分成 6 片又把 6 片全部吃完，就是吃了整整 <b>1 個披薩</b>，用分數記作 ${frac(6, 6)} 個！記住口訣：<b>「分子和分母一樣大時，就等於 1」</b>（1 ＝ ${frac(6, 6)} ＝ ${frac(8, 8)} ＝ ${frac(10, 10)}）！`
+                },
+                {
+                    id: 'ma-fr-5',
+                    tag: '9-3 分數數詞序列（往後數接龍）',
+                    barParts: 10,
+                    barFilled: 8,
+                    barColor: '#3B82F6',
+                    qHtml: `請按照「分數數詞序列」的順序往後數：${frac(5, 10)} → ${frac(6, 10)} → ${frac(7, 10)} → （　　） → ${frac(9, 10)}，請問括號裡應該填哪一個分數？`,
+                    options: [
+                        `${frac(8, 10)}`,
+                        `${frac(10, 8)}`,
+                        `${frac(8, 11)}`
+                    ],
+                    answer: 0,
+                    expHtml: `9-3 分數接龍：每次多 1 個 ${frac(1, 10)}，分母都是 10 不變，分子按照 5 → 6 → 7 → <b>8</b> → 9 往後數，所以括號裡是 ${frac(8, 10)}！`
+                },
+                {
+                    id: 'ma-fr-6',
+                    tag: '9-3 分數數詞序列（從 1 往前倒數）',
+                    barParts: 7,
+                    barFilled: 6,
+                    barColor: '#8B5CF6',
+                    qHtml: `按照分數數詞序列「每次少 ${frac(1, 7)}」往前倒數：1（也就是 ${frac(7, 7)}） → （　　） → ${frac(5, 7)} → ${frac(4, 7)}，請問括號裡是多少？`,
+                    options: [
+                        `${frac(6, 7)}`,
+                        `${frac(1, 7)}`,
+                        `${frac(8, 7)}`
+                    ],
+                    answer: 0,
+                    expHtml: `因為 <b>1 就是 ${frac(7, 7)}</b>，從 7 個 ${frac(1, 7)} 往回少 1 個 ${frac(1, 7)}，就是 6 個 ${frac(1, 7)}，也就是 <b>${frac(6, 7)}</b>！`
+                },
+                {
+                    id: 'ma-fr-7',
+                    tag: '9-4 分數的大小比較',
+                    compareBars: { parts: 9, a: 7, b: 4, labelA: '紅緞帶', labelB: '藍緞帶' },
+                    qHtml: `一條紅緞帶長 ${frac(7, 9)} 公尺，一條藍緞帶長 ${frac(4, 9)} 公尺，請問哪一條緞帶比較長？`,
+                    options: [
+                        `藍緞帶比較長`,
+                        `紅緞帶比較長（因為 ${frac(7, 9)} ＞ ${frac(4, 9)}）`,
+                        `兩條一樣長`
+                    ],
+                    answer: 1,
+                    expHtml: `觀察上方的彩色分數條：兩條都平分成 9 等份，紅緞帶有 <b>7 個 ${frac(1, 9)}</b>，藍緞帶只有 <b>4 個 ${frac(1, 9)}</b>，所以 <b>${frac(7, 9)} ＞ ${frac(4, 9)}</b>，紅緞帶比較長！`
+                },
+                {
+                    id: 'ma-fr-8',
+                    tag: '9-4 分數與 1 的大小比較',
+                    compareBars: { parts: 11, a: 10, b: 11, labelA: '小飛喝的', labelB: '1 整瓶牛奶' },
+                    qHtml: `小飛喝了 ${frac(10, 11)} 瓶牛奶，姐姐喝了「1 瓶」牛奶，請問誰喝的牛奶比較多？`,
+                    options: [
+                        `小飛比較多，因為 10 和 11 數字都比 1 大`,
+                        `姐姐比較多！因為 1 瓶就是 ${frac(11, 11)} 瓶，${frac(11, 11)} ＞ ${frac(10, 11)}`,
+                        `兩人喝一樣多`
+                    ],
+                    answer: 1,
+                    expHtml: `小心別被整數「1」騙囉！<b>1 整瓶牛奶等於 ${frac(11, 11)} 瓶</b>，11 個 ${frac(1, 11)} 比 10 個 ${frac(1, 11)} 還要多，所以 <b>1 ＞ ${frac(10, 11)}</b>，姐姐喝得比較多！`
+                }
+            ];
+
+            // 3. 第八單元（L8）：公升和毫升（8-1認識毫升、8-2公升與毫升、8-3容量的加減計算）
+            const MATH_CAPACITY_QUESTIONS = [
+                {
+                    id: 'ma-cp-1',
+                    tag: '8-1 認識毫升（生活量感）',
+                    qHtml: '「毫升」也可以記作「mL」。想一想，一瓶小朋友常喝的「養樂多」，容量大約是多少？',
+                    options: ['100 毫升（mL）', '100 公升（L）', '1 毫升（mL）'],
+                    answer: 0,
+                    expHtml: '1 毫升大約只有幾滴水那麼少，100 公升則像大浴缸那麼多！一瓶養樂多的容量剛好是 <b>100 毫升（100 mL）</b>喔！'
+                },
+                {
+                    id: 'ma-cp-2',
+                    tag: '8-2 公升與毫升（補 0 大陷阱！）',
+                    qHtml: '已知「1 公升 ＝ 1000 毫升」，請問「2 公升 60 毫升」換算成毫升，一共是多少毫升？',
+                    options: ['260 毫升', '2060 毫升', '2600 毫升'],
+                    answer: 1,
+                    expHtml: '<b>考卷最常錯的補 0 題！</b><br>2 公升 ＝ <b>2000 毫升</b>，2000 毫升再加上 60 毫升 ＝ <b>2060 毫升</b>（百位沒有數字一定要補 0，千萬別寫成 260 喔）！'
+                },
+                {
+                    id: 'ma-cp-3',
+                    tag: '8-2 毫升換幾公升幾毫升',
+                    qHtml: '大水壺的容量是「4008 毫升」，也可以說是幾公升幾毫升？',
+                    options: ['4 公升 80 毫升', '40 公升 8 毫升', '4 公升 8 毫升'],
+                    answer: 2,
+                    expHtml: '每 1000 毫升可以換成 1 公升，4008 毫升裡面有 <b>4000 毫升</b>和 <b>8 毫升</b>，所以是 <b>4 公升 8 毫升</b>！'
+                },
+                {
+                    id: 'ma-cp-4',
+                    tag: '8-2 容量比大小',
+                    qHtml: '甲水桶裝水「3 公升 50 毫升」，乙水桶裝水「3500 毫升」，請問哪一桶水比較多？',
+                    options: ['甲水桶比較多', '乙水桶比較多（3500 毫升 ＞ 3050 毫升）', '兩桶一樣多'],
+                    answer: 1,
+                    expHtml: '比大小前先換成一樣的單位：甲水桶「3 公升 50 毫升」＝ <b>3050 毫升</b>。因為 <b>3500 毫升 ＞ 3050 毫升</b>，所以<b>乙水桶</b>比較多！'
+                },
+                {
+                    id: 'ma-cp-5',
+                    tag: '8-3 容量的加法計算（滿千進一）',
+                    qHtml: '媽媽用「1 公升 400 毫升」的紅茶，加入「800 毫升」的鮮奶調成鮮奶茶，請問鮮奶茶一共有幾公升幾毫升？',
+                    options: ['1 公升 1200 毫升', '2 公升 200 毫升', '9 公升 400 毫升'],
+                    answer: 1,
+                    expHtml: '先把毫升相加：400 毫升 ＋ 800 毫升 ＝ <b>1200 毫升</b>，滿 1000 毫升換成 1 公升（變成 <b>1 公升 200 毫升</b>），再加上原本的 1 公升，總共是 <b>2 公升 200 毫升</b>！'
+                },
+                {
+                    id: 'ma-cp-6',
+                    tag: '8-3 容量的減法計算（退位借 1000）',
+                    qHtml: '果汁壺裡原本有「2 公升」的柳橙汁，全家人喝掉「650 毫升」後，還剩下幾公升幾毫升？',
+                    options: ['1 公升 350 毫升', '1 公升 450 毫升', '2 公升 350 毫升'],
+                    answer: 0,
+                    expHtml: '把 2 公升拆成<b>「1 公升 1000 毫升」</b>來減！<br>1000 毫升 － 650 毫升 ＝ <b>350 毫升</b>，所以還剩下 <b>1 公升 350 毫升</b>！'
+                }
+            ];
+
+            // 4. 第五單元（L5）：角 ＆ 第六單元（L6）：面積（附 SVG 幾何與方格拼湊視覺圖解！）
+            const MATH_GEOMETRY_QUESTIONS = [
+                {
+                    id: 'ma-gm-1',
+                    tag: '5-1 認識角',
+                    qHtml: '一個完整的「角」，是由幾個「頂點」和幾條直直的「邊」所組成的？',
+                    options: ['1 個頂點和 2 條邊', '2 個頂點和 1 條邊', '2 個頂點和 2 條邊'],
+                    answer: 0,
+                    expHtml: '5-1 基本觀念：兩條直直的邊相交的地方叫作<b>「1 個頂點」</b>，從頂點張開的兩條直線叫作<b>「2 條邊」</b>！'
+                },
+                {
+                    id: 'ma-gm-2',
+                    tag: '5-2 角的大小比較（超常考觀念！）',
+                    qHtml: '把一個角的「兩條邊畫得更長」，但兩邊張開的程度不變，請問這個角會變大還是變小？',
+                    options: ['角會變大，因為邊變長了', '角的大小完全不變！因為角的大小只和「兩邊張開的大小」有關', '角會變小'],
+                    answer: 1,
+                    expHtml: '<b>5-2 打星號必考題！</b>角的大小只看<b>「兩條邊張開的大小」</b>，就算把兩條邊延長或用放大鏡看，張開程度沒變，<b>角就一樣大</b>喔！'
+                },
+                {
+                    id: 'ma-gm-3',
+                    tag: '5-3 認識直角、銳角和鈍角',
+                    svgType: 'angles',
+                    qHtml: '拿三角板的「直角」來比一比：「比直角小的角」和「比直角大的角」分別叫作什麼角？',
+                    options: [
+                        '比直角小叫「鈍角」、比直角大叫「銳角」',
+                        '比直角小叫「銳角」、比直角大叫「鈍角」',
+                        '比直角大的都叫直角'
+                    ],
+                    answer: 1,
+                    expHtml: '看上方圖解超好記：尖尖刺刺、比直角小的是<b>「銳角」</b>；張得開開鈍鈍、比直角大的是<b>「鈍角」</b>！'
+                },
+                {
+                    id: 'ma-gm-4',
+                    tag: '5-4 正方形和長方形',
+                    qHtml: '關於「正方形」和「長方形」的比較，下面哪一個說法完全正確？',
+                    options: [
+                        '正方形和長方形的 4 個角都是直角；而且正方形的 4 條邊都一樣長！',
+                        '長方形的 4 條邊一定都一樣長',
+                        '正方形只有 2 個直角和 2 個銳角'
+                    ],
+                    answer: 0,
+                    expHtml: '5-4 重點整理：正方形和長方形都有 <b>4 個直角</b>！差別在於長方形是「上下對邊一樣長、左右對邊一樣長」，而<b>正方形是「4 條邊統統一樣長」</b>！'
+                },
+                {
+                    id: 'ma-gm-5',
+                    tag: '6-1 認識平方公分',
+                    qHtml: '邊長 1 公分的正方形白色方格積木，它的面積是多少？如果用 9 個白色方格積木不重疊拼成一個圖形，面積是多少？',
+                    options: ['1 公分；9 公分', '1 平方公分；9 平方公分', '4 平方公分；36 平方公分'],
+                    answer: 1,
+                    expHtml: '「公分」是長度單位，<b>「平方公分（cm²）」才是面積單位</b>！1 個邊長 1 公分的正方形面積是 <b>1 平方公分</b>，9 個合起來就是 <b>9 平方公分</b>！'
+                },
+                {
+                    id: 'ma-gm-6',
+                    tag: '6-2 切割拼湊算面積（數半格圖解）',
+                    svgType: 'grid-house',
+                    qHtml: '觀察下方的每格 1 平方公分方格圖：小房子圖形包含「6 個整格」和「4 個半格（斜線三角形）」，請問面積合起來是幾平方公分？',
+                    options: ['10 平方公分', '8 平方公分', '7 平方公分'],
+                    answer: 1,
+                    expHtml: '<b>6-2 切割拼湊秘笈：2 個半格可以拼湊成 1 個整格！</b><br>圖上有 4 個半格，兩兩拼起來剛好是 <b>2 個整格</b>，再加上原本的 6 個整格：<b>6 ＋ 2 ＝ 8（平方公分）</b>！'
+                },
+                {
+                    id: 'ma-gm-7',
+                    tag: '6-2 面積搬家不變原理',
+                    qHtml: '把一張面積是 12 平方公分的色紙剪成兩半，不重疊地重新拼成一個大三角形，請問這個大三角形的面積是多少？',
+                    options: ['變成 6 平方公分', '還是 12 平方公分（切割拼湊不重疊，總面積不變！）', '變成 24 平方公分'],
+                    answer: 1,
+                    expHtml: '只要沒有剪丟掉、也沒有重疊貼在一起，不管怎麼切割重新拼湊，圖形的<b>總面積都不會改變</b>，還是 <b>12 平方公分</b>喔！'
+                },
+                {
+                    id: 'ma-gm-8',
+                    tag: '6-3 估估看面積有多大',
+                    qHtml: '想一想鉛筆盒裡常見的一塊標準長方形「橡皮擦」，它最大那一面的面積大約比較接近多少？',
+                    options: ['大約 8 平方公分', '大約 800 平方公分', '大約 1 平方公分（跟大拇指甲一樣小）'],
+                    answer: 0,
+                    expHtml: '我們的大拇指指甲大約是 1 平方公分，一塊橡皮擦的面大約可以排 8 個指甲大小，所以約 <b>8 平方公分</b>（800 平方公分比整張課桌墊還要大囉）！'
+                }
+            ];
+
+            // ==================== 數學四大單元「💡 單元重點秘笈小抄」資料 ====================
+            const MATH_CHEAT_SHEETS = {
+                division: {
+                    title: '💡 第七單元（L7）除法 重點秘笈小抄',
+                    cards: [
+                        { title: '7-1 ＆ 7-2 整除與餘數鐵律', body: '剛好分完餘數是 0 叫<b>「整除」</b>。有餘數時，牢記黃金鐵律：<b>「餘數一定要比除數小」</b>（例如除數是 6，餘數最大只能是 5）！' },
+                        { title: '7-3 除法直式四步驟', body: '寫直式口訣：<b>「一商、二乘、三減、四比較」</b>！相減完馬上比較「餘數有沒有小於除數」，才不會算錯商！' },
+                        { title: '7-4 應用題：商＋1 vs 去尾法', body: '問「<b>最少要幾輛車/幾艘船</b>全部載完」👉 剩下的人也要坐，要<b>商＋1</b>！<br>問「<b>最多裝滿幾盒/買幾個</b>」👉 剩下的不夠湊 1 個，直接捨去餘數答<b>商</b>！' }
+                    ]
+                },
+                fraction: {
+                    title: '💡 第九單元（L9）分數 重點秘笈小抄',
+                    cards: [
+                        { title: '9-1 ＆ 9-2 平分與等於 1', body: '一定要<b>「平分」</b>才能用分數！平分成 8 份，每份是 ${FRAC_1_8}，5 個 ${FRAC_1_8} 是 ${FRAC_5_8}。當分子和分母一樣大時：<b>1 ＝ ${FRAC_6_6} ＝ ${FRAC_8_8}</b>！' },
+                        { title: '9-3 分數數詞序列（分數接龍）', body: '分母不變，每次往上數多 1 個單位分數（如 ${FRAC_3_8} → ${FRAC_4_8} → ${FRAC_5_8}）；從 1 往回倒數時，先把 1 想成 ${FRAC_8_8} 再往回數 ${FRAC_7_8}！' },
+                        { title: '9-4 同分母分數比大小', body: '分母一樣大（每一小份一樣大）時，<b>分子越大，分數就越大</b>！例如 7 個 ${FRAC_1_9} 比 4 個 ${FRAC_1_9} 多，所以 ${FRAC_7_9} ＞ ${FRAC_4_9}！' }
+                    ]
+                },
+                capacity: {
+                    title: '💡 第八單元（L8）公升和毫升 重點秘笈小抄',
+                    cards: [
+                        { title: '8-1 認識毫升（mL）', body: '公升記作 <b>L</b>，毫升記作 <b>mL</b>。養樂多約 100 毫升，小寶特瓶約 600 毫升，大家庭號鮮奶約 1～2 公升。' },
+                        { title: '8-2 換算與「補 0 大陷阱」', body: '背熟 <b>1 公升 ＝ 1000 毫升</b>！遇到「3 公升 50 毫升」換算時，3000 ＋ 50 ＝ <b>3050 毫升</b>（百位一定要記得補 0 喔）！' },
+                        { title: '8-3 容量的加減計算', body: '公升對公升、毫升對毫升計算！加法毫升<b>滿 1000 進 1 公升</b>；減法不夠減時，向公升<b>借 1 公升換成 1000 毫升</b>再減！' }
+                    ]
+                },
+                geometry: {
+                    title: '💡 第五單元（L5）角 ＆ 第六單元（L6）面積 重點秘笈小抄',
+                    cards: [
+                        { title: '5-1～5-3 認識角與比大小', body: '角有 <b>1 個頂點、2 條邊</b>。角的大小只看<b>「兩邊張開的大小」</b>，與邊的長短無關！比直角小叫<b>銳角</b>，比直角大叫<b>鈍角</b>。' },
+                        { title: '5-4 正方形和長方形', body: '兩者都有 <b>4 個直角</b>！長方形是「上下對邊等長、左右對邊等長」；正方形更特別，<b>「4 條邊都一樣長」</b>！' },
+                        { title: '6-1～6-3 平方公分與切割拼湊', body: '邊長 1 公分的正方形面積是 <b>1 平方公分</b>。數方格時先數「整格」，再把<b>「2 個半格拼湊成 1 個整格」</b>加起來！' }
+                    ]
+                }
+            };
+
+            // ==================== 分頁 4：預設寶藏屋獎勵清單 ====================
+            const DEFAULT_REWARDS = [
+                { id: 'rw-50', icon: '🧃', title: '挑選今天點心飲料', desc: '放學或週末挑選一樣喜歡的小布丁、水果或飲料！', cost: 50 },
+                { id: 'rw-100', icon: '📺', title: '自由玩耍／看節目 30 分鐘', desc: '開心放鬆 30 分鐘，看喜歡的卡通或玩桌遊！', cost: 100 },
+                { id: 'rw-180', icon: '🧹', title: '免做一次小家事券', desc: '今天休息一下，請爸爸媽媽幫忙代勞一次小家事！', cost: 180 },
+                { id: 'rw-260', icon: '🏀', title: '去公園放電／打籃球 1 小時', desc: '週末陽光好時光，去公園盡情打球、騎車放電！', cost: 260 },
+                { id: 'rw-350', icon: '🖍️', title: '挑選喜歡的文具或小貼紙', desc: '去書局挑選一樣心儀的可愛文具、自動筆或貼紙！', cost: 350 },
+                { id: 'rw-500', icon: '🍔', title: '期末考完吃喜歡的餐廳大餐！', desc: '1/15 考完期末考，全家一起去吃最期待的慶功大餐！', cost: 500 }
+            ];
+
+            // ==================== 應用程式狀態管理 ====================
+            let appState = getInitialState();
+            let activeTab = 'schedule';
+            let scheduleFilter = 'all';
+            let activeCnMode = 'rhetoric';
+            let activeMathMode = 'division';
+
+            // 各數學子單元重點秘笈小抄開合狀態（預設展開方便閱讀）
+            let openMathCheatSheets = {
+                division: true,
+                fraction: true,
+                capacity: true,
+                geometry: true
+            };
+
+            // 當次作答選擇 { questionId: selectedOptionIndex }
+            let sessionAnswers = {};
+            // 造句範本展開狀態 { cardId: boolean }
+            let expandedSentenceCards = { 'cn-card-1': true };
+
+            function getInitialState() {
+                return {
+                    availableStars: 0,
+                    totalStars: 0,
+                    muted: false,
+                    completedTasks: {},      // { taskId: true }
+                    masteredQuestions: {},   // { qId_or_cardId: true } 防刷分，首次完成得 +5⭐
+                    customRewards: [],       // [{ id, icon, title, desc, cost }]
+                    redemptions: []          // [{ id, icon, title, cost, time, fulfilled }]
+                };
+            }
+
+            function loadState() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        appState = Object.assign(getInitialState(), parsed);
+                    }
+                } catch (e) {
+                    appState = getInitialState();
+                }
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                } catch (e) {
+                    // 忽略無痕模式配額限制
+                }
+            }
+
+            // ==================== UI 元件：HTML 跳脫、Toast 通知、圓角 Modal、紙花 ====================
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            function showToast(msg, icon = '⭐', bgClass = 'bg-amber-500') {
+                const container = document.getElementById('toast-container');
+                const el = document.createElement('div');
+                el.className = `${bgClass} text-white px-4 py-3 rounded-2xl shadow-lg border-2 border-white/70 flex items-center gap-2.5 font-black text-sm sm:text-base pointer-events-auto transform transition-all duration-300 translate-x-6 opacity-0`;
+                el.innerHTML = `<span class="text-xl shrink-0">${icon}</span><span>${escapeHtml(msg)}</span>`;
+                container.appendChild(el);
+
+                requestAnimationFrame(() => {
+                    el.classList.remove('translate-x-6', 'opacity-0');
+                });
+
+                setTimeout(() => {
+                    el.classList.add('opacity-0', 'translate-x-6');
+                    setTimeout(() => {
+                        if (el.parentNode) el.parentNode.removeChild(el);
+                    }, 300);
+                }, 2800);
+            }
+
+            function openModal({ icon = '🌟', title = '', bodyHtml = '', buttons = [] }) {
+                const modal = document.getElementById('custom-modal');
+                document.getElementById('modal-icon').textContent = icon;
+                document.getElementById('modal-title').textContent = title;
+                document.getElementById('modal-body').innerHTML = bodyHtml;
+
+                const actions = document.getElementById('modal-actions');
+                actions.innerHTML = '';
+
+                buttons.forEach(cfg => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `btn-3d px-5 py-2.5 rounded-2xl font-black text-sm sm:text-base border-2 ${cfg.className || 'bg-amber-500 hover:bg-amber-600 text-white border-amber-600'}`;
+                    btn.textContent = cfg.text;
+                    btn.addEventListener('click', () => {
+                        if (cfg.keepOpenOnValidate) {
+                            const ok = cfg.onClick && cfg.onClick();
+                            if (ok !== false) closeModal();
+                        } else {
+                            closeModal();
+                            if (cfg.onClick) cfg.onClick();
+                        }
+                    });
+                    actions.appendChild(btn);
+                });
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeModal() {
+                const modal = document.getElementById('custom-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            document.getElementById('custom-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'custom-modal') closeModal();
+            });
+
+            // 紙花特效
+            const confettiList = [];
+            let confettiRunning = false;
+            function launchConfetti(count = 50) {
+                const canvas = document.getElementById('confetti-canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                const palette = ['#FF6B6B', '#FFD93D', '#6BCB77', '#4D96FF', '#FF922B', '#CC5DE8'];
+                for (let i = 0; i < count; i++) {
+                    confettiList.push({
+                        x: canvas.width * (0.2 + Math.random() * 0.6),
+                        y: canvas.height * 0.32,
+                        vx: (Math.random() - 0.5) * 14,
+                        vy: -Math.random() * 12 - 4,
+                        size: Math.random() * 8 + 6,
+                        color: palette[Math.floor(Math.random() * palette.length)],
+                        rot: Math.random() * 360,
+                        vRot: (Math.random() - 0.5) * 12,
+                        g: 0.34
+                    });
+                }
+                if (!confettiRunning) {
+                    confettiRunning = true;
+                    stepConfetti(ctx, canvas);
+                }
+            }
+
+            function stepConfetti(ctx, canvas) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = confettiList.length - 1; i >= 0; i--) {
+                    const p = confettiList[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.g;
+                    p.rot += p.vRot;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.68);
+                    ctx.restore();
+                    if (p.y > canvas.height + 30) confettiList.splice(i, 1);
+                }
+                if (confettiList.length > 0) {
+                    requestAnimationFrame(() => stepConfetti(ctx, canvas));
+                } else {
+                    confettiRunning = false;
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            // ==================== 頂部儀表板與進度計算 ====================
+            function updateDashboard() {
+                let totalTasks = 0;
+                let doneTasks = 0;
+                SCHEDULE_DAYS.forEach(d => {
+                    d.tasks.forEach(t => {
+                        totalTasks++;
+                        if (appState.completedTasks[t.id]) doneTasks++;
+                    });
+                });
+
+                const pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+                document.getElementById('stat-available-stars').textContent = appState.availableStars;
+                document.getElementById('stat-total-stars').textContent = appState.totalStars;
+                document.getElementById('stat-progress-pct').textContent = pct;
+
+                document.getElementById('schedule-done-count').textContent = doneTasks;
+                document.getElementById('schedule-total-count').textContent = totalTasks;
+                document.getElementById('schedule-master-bar').style.width = `${pct}%`;
+
+                document.getElementById('shop-wallet-stars').textContent = appState.availableStars;
+                document.getElementById('shop-history-stars').textContent = appState.totalStars;
+
+                // 音效按鈕圖示
+                const soundBtn = document.getElementById('btn-toggle-sound');
+                soundBtn.textContent = appState.muted ? '🔇' : '🔊';
+
+                // 勇者稱號與經驗值
+                let curLv = HERO_LEVELS[0];
+                let nextLv = null;
+                for (let i = 0; i < HERO_LEVELS.length; i++) {
+                    if (appState.totalStars >= HERO_LEVELS[i].minStars) {
+                        curLv = HERO_LEVELS[i];
+                        nextLv = HERO_LEVELS[i + 1] || null;
+                    }
+                }
+                document.getElementById('hero-avatar').textContent = curLv.avatar;
+                document.getElementById('hero-level-badge').textContent = `Lv.${curLv.level}`;
+                document.getElementById('hero-title').textContent = curLv.title;
+
+                const expBar = document.getElementById('exp-bar');
+                const expText = document.getElementById('exp-text');
+                if (nextLv) {
+                    const span = nextLv.minStars - curLv.minStars;
+                    const gained = appState.totalStars - curLv.minStars;
+                    const ratio = Math.min(100, Math.max(0, Math.round((gained / span) * 100)));
+                    expBar.style.width = `${ratio}%`;
+                    expText.textContent = `再得 ${nextLv.minStars - appState.totalStars}⭐ 升 Lv.${nextLv.level}`;
+                } else {
+                    expBar.style.width = '100%';
+                    expText.textContent = '已達最高滿分傳說王！👑';
+                }
+
+                // 更新國語與數學特訓完成數
+                const cnIds = [
+                    ...CN_RHETORIC_QUESTIONS.map(q => q.id),
+                    ...CN_SENTENCE_QUIZ.map(q => q.id),
+                    ...CN_SENTENCE_CARDS.map(c => c.id),
+                    ...CN_TYPO_QUESTIONS.map(q => q.id)
+                ];
+                const cnDone = cnIds.filter(id => appState.masteredQuestions[id]).length;
+                document.getElementById('chinese-mastered-count').textContent = cnDone;
+                document.getElementById('chinese-total-q-count').textContent = cnIds.length;
+
+                const maIds = [
+                    ...MATH_DIVISION_QUESTIONS.map(q => q.id),
+                    ...MATH_FRACTION_QUESTIONS.map(q => q.id),
+                    ...MATH_CAPACITY_QUESTIONS.map(q => q.id),
+                    ...MATH_GEOMETRY_QUESTIONS.map(q => q.id)
+                ];
+                const maDone = maIds.filter(id => appState.masteredQuestions[id]).length;
+                document.getElementById('math-mastered-count').textContent = maDone;
+                document.getElementById('math-total-q-count').textContent = maIds.length;
+            }
+
+            // ==================== 分頁切換控制 ====================
+            const MASCOT_QUOTES = {
+                schedule: '🐻 小熊說：「元旦連假和超級週末多練一點難點，平日放學後只要 2～3 個重點任務，輕鬆又紮實！」',
+                chinese: '🐰 小兔說：「國語造句和修辭不用怕！抓到關聯詞配對跟譬喻、擬人關鍵字就穩穩拿分囉！」',
+                math: '🐻 小熊說：「康軒三上 L5角、L6切割拼湊算面積、L7除法餘數、L8公升毫升、L9分數數詞與比大小，我們一關一關破！」',
+                rewards: '🐰 小兔說：「每一顆星星都是你認真努力的證明！快來集點寶藏屋看看想換哪個心願禮物？」'
+            };
+
+            function switchTab(tabId, optionalSubMode) {
+                activeTab = tabId;
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+                const target = document.getElementById(`tab-${tabId}`);
+                if (target) target.classList.remove('hidden');
+
+                document.getElementById('mascot-quote').textContent = MASCOT_QUOTES[tabId] || MASCOT_QUOTES.schedule;
+
+                document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                    const t = btn.getAttribute('data-tab');
+                    if (t === tabId) {
+                        let activeColor = 'bg-amber-500 border-amber-600 text-white';
+                        if (tabId === 'chinese') activeColor = 'bg-chinese-main border-chinese-dark text-white';
+                        if (tabId === 'math') activeColor = 'bg-math-main border-math-dark text-white';
+                        btn.className = `nav-tab-btn btn-3d py-2.5 px-2.5 rounded-2xl font-black text-xs sm:text-base flex items-center justify-center gap-1.5 border-2 ${activeColor}`;
+                    } else {
+                        btn.className = 'nav-tab-btn btn-3d py-2.5 px-2.5 rounded-2xl font-black text-xs sm:text-base flex items-center justify-center gap-1.5 border-2 bg-white hover:bg-amber-50 text-stone-700 border-amber-200';
+                    }
+                });
+
+                if (tabId === 'schedule') renderSchedule();
+                if (tabId === 'chinese') {
+                    if (optionalSubMode) activeCnMode = optionalSubMode;
+                    renderChineseTab();
+                }
+                if (tabId === 'math') {
+                    if (optionalSubMode) activeMathMode = optionalSubMode;
+                    renderMathTab();
+                }
+                if (tabId === 'rewards') renderRewardsTab();
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // ==================== 分頁 1：15天闖關地圖渲染 ====================
+            function getCategoryBadgeHtml(cat, badgeText) {
+                if (cat === 'chinese') {
+                    return `<span class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-chinese-light text-chinese-dark border border-chinese-border shrink-0">📕 ${escapeHtml(badgeText)}</span>`;
+                }
+                if (cat === 'math') {
+                    return `<span class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-math-light text-math-dark border border-math-border shrink-0">📘 ${escapeHtml(badgeText)}</span>`;
+                }
+                return `<span class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-amber-100 text-amber-900 border border-amber-300 shrink-0">🌟 ${escapeHtml(badgeText)}</span>`;
+            }
+
+            function renderSchedule() {
+                document.querySelectorAll('.schedule-filter-btn').forEach(btn => {
+                    const f = btn.getAttribute('data-filter');
+                    if (f === scheduleFilter) {
+                        btn.className = 'schedule-filter-btn btn-3d px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black border-2 bg-amber-500 text-white border-amber-600';
+                    } else {
+                        btn.className = 'schedule-filter-btn btn-3d px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black border-2 bg-amber-50/70 hover:bg-amber-100 text-stone-700 border-amber-200';
+                    }
+                });
+
+                const container = document.getElementById('schedule-days-container');
+                container.innerHTML = '';
+                let shownDays = 0;
+
+                SCHEDULE_DAYS.forEach(day => {
+                    if (scheduleFilter === 'weekend' && !day.isWeekendBoost) return;
+                    if (scheduleFilter === 'exam' && !day.isExamDay) return;
+
+                    const visibleTasks = day.tasks.filter(t => {
+                        if (scheduleFilter === 'todo') return !appState.completedTasks[t.id];
+                        return true;
+                    });
+
+                    if (visibleTasks.length === 0) return;
+                    shownDays++;
+
+                    if (day.phaseTitle && scheduleFilter === 'all') {
+                        const phaseEl = document.createElement('div');
+                        phaseEl.className = 'pt-2 pb-1';
+                        phaseEl.innerHTML = `
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl bg-amber-900 text-amber-50 font-black text-xs sm:text-sm shadow-xs">
+                                ${escapeHtml(day.phaseTitle)}
+                            </div>
+                        `;
+                        container.appendChild(phaseEl);
+                    }
+
+                    const allDayCompleted = day.tasks.every(t => appState.completedTasks[t.id]);
+
+                    let cardStyle = 'bg-white border-3 border-amber-200 cute-card';
+                    let headerBg = 'border-amber-100';
+                    if (allDayCompleted) {
+                        cardStyle = 'bg-emerald-50/35 border-3 border-emerald-400 cute-card';
+                    } else if (day.isWeekendBoost) {
+                        cardStyle = 'bg-gradient-to-br from-amber-50/90 via-white to-orange-50/60 border-3 border-amber-400 cute-card-gold';
+                        headerBg = 'border-amber-200';
+                    } else if (day.isExamDay) {
+                        cardStyle = 'bg-white border-3 border-rose-300 cute-card';
+                        headerBg = 'border-rose-100';
+                    }
+
+                    let tasksHtml = '';
+                    visibleTasks.forEach(t => {
+                        const done = !!appState.completedTasks[t.id];
+                        tasksHtml += `
+                            <button type="button" data-toggle-task="${t.id}" data-day-id="${day.dayId}" data-stars="${t.stars}" class="w-full text-left flex items-center justify-between gap-3 p-3.5 rounded-2xl border-2 transition-all cursor-pointer group ${
+                                done
+                                    ? 'bg-emerald-50/80 border-emerald-300'
+                                    : 'bg-white hover:bg-amber-50/80 border-amber-200'
+                            }">
+                                <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+                                    <span class="w-7 h-7 rounded-xl border-2 flex items-center justify-center text-base font-black shrink-0 mt-0.5 sm:mt-0 transition-transform group-active:scale-90 ${
+                                        done
+                                            ? 'bg-emerald-500 border-emerald-600 text-white'
+                                            : 'bg-cream border-amber-400 text-transparent group-hover:border-amber-500'
+                                    }">✓</span>
+                                    <div class="flex flex-wrap items-center gap-2 flex-1">
+                                        ${getCategoryBadgeHtml(t.cat, t.badge)}
+                                        <span class="text-sm sm:text-base font-bold leading-snug ${done ? 'line-through text-stone-400' : 'text-stone-800'}">
+                                            ${escapeHtml(t.text)}
+                                        </span>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-black border shrink-0 ${
+                                    done
+                                        ? 'bg-emerald-100 text-emerald-700 border-emerald-300'
+                                        : 'bg-amber-100 text-amber-800 border-amber-300'
+                                }">
+                                    ${done ? '✅ 已獲星' : '+' + t.stars + '⭐'}
+                                </span>
+                            </button>
+                        `;
+                    });
+
+                    const card = document.createElement('div');
+                    card.className = `${cardStyle} rounded-3xl p-4 sm:p-6`;
+                    card.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b-2 ${headerBg}">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-lg sm:text-xl font-black text-stone-900">${escapeHtml(day.date)}</span>
+                                <span class="px-3 py-0.5 rounded-full text-xs sm:text-sm font-black ${
+                                    day.isWeekendBoost
+                                        ? 'bg-amber-400 text-amber-950 border border-amber-500 shadow-2xs'
+                                        : day.isExamDay
+                                            ? 'bg-rose-100 text-rose-800 border border-rose-300'
+                                            : 'bg-stone-100 text-stone-700 border border-stone-300'
+                                }">
+                                    ${escapeHtml(day.tag)}
+                                </span>
+                            </div>
+                            ${allDayCompleted
+                                ? `<span class="px-3 py-1 rounded-full text-xs font-black bg-emerald-500 text-white">🎉 本日任務全滿貫！</span>`
+                                : `<span class="text-xs font-bold text-stone-500">共 ${day.tasks.length} 項任務</span>`
+                            }
+                        </div>
+
+                        <div class="space-y-2.5">
+                            ${tasksHtml}
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-end">
+                            <button type="button" data-quick-jump="${day.jumpTarget}" data-quick-sub="${day.jumpSubMode || ''}" class="btn-3d px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black border-2 ${
+                                day.jumpTarget === 'chinese'
+                                    ? 'bg-chinese-light hover:bg-rose-100 text-chinese-dark border-chinese-border'
+                                    : day.jumpTarget === 'math'
+                                        ? 'bg-math-light hover:bg-sky-100 text-math-dark border-math-border'
+                                        : 'bg-amber-100 hover:bg-amber-200 text-amber-900 border-amber-300'
+                            }">
+                                ${escapeHtml(day.jumpLabel)}
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+
+                if (shownDays === 0) {
+                    container.innerHTML = `
+                        <div class="bg-white border-3 border-emerald-300 rounded-3xl p-10 text-center cute-card space-y-3">
+                            <div class="text-5xl">🏆</div>
+                            <h3 class="text-2xl font-black text-emerald-800">太神啦！所有未完成任務都已經清空囉！</h3>
+                            <p class="text-stone-600 font-bold">快去「國語難點特訓營」或「數學魔王突破營」挑戰滿分，或去集點寶藏屋換禮物吧！</p>
+                        </div>
+                    `;
+                }
+            }
+
+            // 日程表點擊事件委派
+            document.getElementById('schedule-days-container').addEventListener('click', (e) => {
+                const jumpBtn = e.target.closest('[data-quick-jump]');
+                if (jumpBtn) {
+                    const target = jumpBtn.getAttribute('data-quick-jump');
+                    const sub = jumpBtn.getAttribute('data-quick-sub') || undefined;
+                    switchTab(target, sub);
+                    return;
+                }
+
+                const taskBtn = e.target.closest('[data-toggle-task]');
+                if (taskBtn) {
+                    const taskId = taskBtn.getAttribute('data-toggle-task');
+                    const dayId = taskBtn.getAttribute('data-day-id');
+                    const stars = Number(taskBtn.getAttribute('data-stars')) || 15;
+                    const isDone = !!appState.completedTasks[taskId];
+
+                    if (!isDone) {
+                        appState.completedTasks[taskId] = true;
+                        appState.availableStars += stars;
+                        appState.totalStars += stars;
+                        saveState();
+                        updateDashboard();
+
+                        const dayObj = SCHEDULE_DAYS.find(d => d.dayId === dayId);
+                        const allDayDone = dayObj && dayObj.tasks.every(t => appState.completedTasks[t.id]);
+
+                        renderSchedule();
+                        if (allDayDone) {
+                            playSound('fanfare');
+                            launchConfetti(70);
+                            showToast(`恭喜完成【${dayObj.date}】全部任務！獲得 +${stars}⭐！`, '🎉', 'bg-emerald-600');
+                        } else {
+                            playSound('ding');
+                            launchConfetti(28);
+                            showToast(`完成任務！獲得 +${stars} 顆星星！`, '⭐', 'bg-emerald-500');
+                        }
+                    } else {
+                        if (appState.availableStars < stars) {
+                            playSound('oops');
+                            openModal({
+                                icon: '🎁',
+                                title: '星星已經兌換禮物囉！',
+                                bodyHtml: `這項任務賺到的星星已經在集點寶藏屋使用囉（目前可用餘額 <b>${appState.availableStars}⭐</b>，不足扣回 <b>${stars}⭐</b>），所以無法取消勾選喔！`,
+                                buttons: [{ text: '我知道了 👍' }]
+                            });
+                            return;
+                        }
+                        appState.completedTasks[taskId] = false;
+                        appState.availableStars = Math.max(0, appState.availableStars - stars);
+                        appState.totalStars = Math.max(0, appState.totalStars - stars);
+                        saveState();
+                        updateDashboard();
+                        renderSchedule();
+                        showToast(`已取消勾選，扣回 ${stars}⭐`, '↩️', 'bg-stone-500');
+                    }
+                }
+            });
+
+            // ==================== 視覺化 SVG 與彩色分數條產生器 ====================
+            function buildQuestionVisualHtml(q) {
+                // 1. 不等分蔥油餅示意圖（9-1）
+                if (q.unequalDemo) {
+                    return `
+                        <div class="mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                            <div class="text-xs font-black text-amber-900 mb-2">🍕 圖解觀察（切成 4 塊，但大小不一樣）：</div>
+                            <div class="flex h-8 w-full max-w-md rounded-xl overflow-hidden border-2 border-amber-800 shadow-2xs">
+                                <div class="bg-amber-400 border-r-2 border-amber-800 flex items-center justify-center text-xs font-black text-amber-950" style="width: 50%">最大塊</div>
+                                <div class="bg-amber-100 border-r-2 border-amber-800" style="width: 22%"></div>
+                                <div class="bg-amber-100 border-r-2 border-amber-800" style="width: 16%"></div>
+                                <div class="bg-amber-100" style="width: 12%"></div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 2. 雙分數條大小比較圖解（9-4）
+                if (q.compareBars) {
+                    const { parts, a, b, labelA, labelB } = q.compareBars;
+                    const makeRow = (filled, color) => {
+                        let cells = '';
+                        for (let i = 0; i < parts; i++) {
+                            cells += `<div class="flex-1 h-full ${i < parts - 1 ? 'border-r-2 border-stone-700' : ''}" style="background-color:${i < filled ? color : '#FFFFFF'}"></div>`;
+                        }
+                        return `<div class="flex h-6 w-full max-w-md rounded-lg overflow-hidden border-2 border-stone-700">${cells}</div>`;
+                    };
+                    return `
+                        <div class="mb-4 p-3.5 rounded-2xl bg-sky-50/80 border border-sky-200 space-y-2.5">
+                            <div class="text-xs font-black text-sky-950">📏 平分成 ${parts} 等份彩色分數條比一比：</div>
+                            <div class="space-y-1">
+                                <div class="text-xs font-bold text-rose-700">${escapeHtml(labelA)}（塗滿 ${a} 格）：</div>
+                                ${makeRow(a, '#FB7185')}
+                            </div>
+                            <div class="space-y-1">
+                                <div class="text-xs font-bold text-sky-700">${escapeHtml(labelB)}（塗滿 ${b} 格）：</div>
+                                ${makeRow(b, '#38BDF8')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 3. 單條彩色等分分數條（9-1～9-3）
+                if (q.barParts > 0) {
+                    let cells = '';
+                    for (let i = 0; i < q.barParts; i++) {
+                        const bg = i < (q.barFilled || 0) ? (q.barColor || '#3B82F6') : '#FFFFFF';
+                        cells += `<div class="flex-1 h-full ${i < q.barParts - 1 ? 'border-r-2 border-stone-700' : ''}" style="background-color:${bg}"></div>`;
+                    }
+                    return `
+                        <div class="mb-4 p-3.5 rounded-2xl bg-sky-50/70 border border-sky-200">
+                            <div class="text-xs font-black text-sky-900 mb-1.5">📏 平分成 ${q.barParts} 等份視覺分數條（塗色 ${q.barFilled} 份）：</div>
+                            <div class="flex h-7 w-full max-w-md rounded-xl overflow-hidden border-2 border-stone-700 shadow-2xs">
+                                ${cells}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 4. SVG 三種角視覺比較（5-3 直角、銳角、鈍角）
+                if (q.svgType === 'angles') {
+                    return `
+                        <div class="mb-4 p-3.5 rounded-2xl bg-sky-50/80 border border-sky-200">
+                            <div class="text-xs font-black text-sky-950 mb-2">📐 圖解觀察三種角張開的大小：</div>
+                            <svg viewBox="0 0 360 105" class="w-full max-w-md h-auto bg-white rounded-xl border border-sky-200 p-2">
+                                <!-- 銳角 -->
+                                <g transform="translate(20,15)">
+                                    <path d="M18,65 A22,22 0 0,0 11,49" fill="none" stroke="#F59E0B" stroke-width="3"/>
+                                    <polyline points="55,20 0,65 70,65" fill="none" stroke="#1E3A8A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="0" cy="65" r="4" fill="#EF4444"/>
+                                    <text x="15" y="85" font-size="13" font-weight="bold" fill="#92400E">比直角小：？</text>
+                                </g>
+                                <!-- 直角 -->
+                                <g transform="translate(135,15)">
+                                    <rect x="0" y="49" width="16" height="16" fill="none" stroke="#EF4444" stroke-width="2.5"/>
+                                    <polyline points="0,10 0,65 65,65" fill="none" stroke="#1E3A8A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="0" cy="65" r="4" fill="#EF4444"/>
+                                    <text x="10" y="85" font-size="13" font-weight="bold" fill="#DC2626">標準直角</text>
+                                </g>
+                                <!-- 鈍角 -->
+                                <g transform="translate(255,15)">
+                                    <path d="M24,65 A24,24 0 0,0 5,45" fill="none" stroke="#8B5CF6" stroke-width="3"/>
+                                    <polyline points="-22,20 15,65 80,65" fill="none" stroke="#1E3A8A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="15" cy="65" r="4" fill="#EF4444"/>
+                                    <text x="5" y="85" font-size="13" font-weight="bold" fill="#5B21B6">比直角大：？</text>
+                                </g>
+                            </svg>
+                        </div>
+                    `;
+                }
+
+                // 5. SVG 切割拼湊算面積方格圖（6-2：6個整格＋4個半格）
+                if (q.svgType === 'grid-house') {
+                    return `
+                        <div class="mb-4 p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200">
+                            <div class="text-xs font-black text-emerald-950 mb-2">🟩 每小格邊長 1 公分（面積 1 平方公分），數數看有幾個整格、幾個半格：</div>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                                <svg viewBox="0 0 240 160" class="w-56 h-auto bg-white rounded-xl border-2 border-stone-400 shadow-2xs shrink-0">
+                                    <!-- 屋頂 4 個半格：x=40..200, y=40..80 (4格寬) 各切一半組成雙尖屋頂 -->
+                                    <polygon points="40,80 80,40 80,80" fill="#FCD34D" opacity="0.9"/>
+                                    <polygon points="80,40 120,80 80,80" fill="#FCD34D" opacity="0.9"/>
+                                    <polygon points="120,80 160,40 160,80" fill="#FCD34D" opacity="0.9"/>
+                                    <polygon points="160,40 200,80 160,80" fill="#FCD34D" opacity="0.9"/>
+                                    <!-- 房子主體 6 個整格：x=80..200 (3格寬) × y=80..160 (2格高) -> 調整為居中 x=60 不對齊格線會亂，改為 x=40..160 (3格寬) × y=80..160? 讓屋頂與身體清楚對齊 40px 網格！ -->
+                                    <!-- 重新對齊 40px 網格 (6列x4行: 0,40,80,120,160,200,240)：
+                                         整格6格：x=40..160 (3格: col1,col2,col3), y=80..160 改 y=80..120(3格) + y=120..160(3格) -> 底部到 160 -->
+                                    <rect x="40" y="80" width="120" height="80" fill="#6EE7B7" opacity="0.85"/>
+                                    <!-- 繪製 40x40 方格網線 -->
+                                    <g stroke="#94A3B8" stroke-width="1">
+                                        <line x1="40" y1="0" x2="40" y2="160"/>
+                                        <line x1="80" y1="0" x2="80" y2="160"/>
+                                        <line x1="120" y1="0" x2="120" y2="160"/>
+                                        <line x1="160" y1="0" x2="160" y2="160"/>
+                                        <line x1="200" y1="0" x2="200" y2="160"/>
+                                        <line x1="0" y1="40" x2="240" y2="40"/>
+                                        <line x1="0" y1="80" x2="240" y2="80"/>
+                                        <line x1="0" y1="120" x2="240" y2="120"/>
+                                    </g>
+                                    <!-- 醒目圖形外框與半格斜線 -->
+                                    <g stroke="#065F46" stroke-width="2.2" fill="none">
+                                        <rect x="40" y="80" width="120" height="80"/>
+                                        <polygon points="40,80 80,40 80,80"/>
+                                        <polygon points="80,40 120,80 80,80"/>
+                                        <polygon points="120,80 160,40 160,80"/>
+                                        <polygon points="160,40 200,80 160,80"/>
+                                    </g>
+                                    <!-- 標示整格數字 1~6 -->
+                                    <g font-size="13" font-weight="900" fill="#064E3B" text-anchor="middle">
+                                        <text x="60" y="105">1</text>
+                                        <text x="100" y="105">2</text>
+                                        <text x="140" y="105">3</text>
+                                        <text x="60" y="145">4</text>
+                                        <text x="100" y="145">5</text>
+                                        <text x="140" y="145">6</text>
+                                    </g>
+                                    <!-- 標示半格 -->
+                                    <g font-size="10" font-weight="900" fill="#92400E" text-anchor="middle">
+                                        <text x="67" y="74">半</text>
+                                        <text x="93" y="74">半</text>
+                                        <text x="147" y="74">半</text>
+                                        <text x="173" y="74">半</text>
+                                    </g>
+                                </svg>
+                                <div class="text-xs sm:text-sm font-bold text-stone-700 space-y-1.5">
+                                    <div class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-xs bg-emerald-300 border border-emerald-800"></span><span>綠色正方形：<b>6 個整格</b></span></div>
+                                    <div class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-xs bg-amber-300 border border-emerald-800"></span><span>黃色三角形：<b>4 個半格</b></span></div>
+                                    <div class="text-emerald-800 pt-1">💡 動動腦：2 個半格拼成 1 個整格，總共是幾平方公分呢？</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return '';
+            }
+
+            // ==================== 共用互動題目列表渲染器 ====================
+            function renderQuestionCardsHtml(questions, theme) {
+                const isCn = theme === 'chinese';
+                const accentBadge = isCn
+                    ? 'bg-chinese-light text-chinese-dark border-chinese-border'
+                    : 'bg-math-light text-math-dark border-math-border';
+
+                return questions.map((q, index) => {
+                    const selectedIdx = sessionAnswers[q.id];
+                    const hasAnswered = typeof selectedIdx === 'number';
+                    const isCorrect = hasAnswered && selectedIdx === q.answer;
+                    const mastered = !!appState.masteredQuestions[q.id];
+
+                    const visualHtml = buildQuestionVisualHtml(q);
+
+                    const labels = ['A', 'B', 'C'];
+                    const optionsHtml = q.options.map((optHtml, idx) => {
+                        let btnStyle = 'bg-cream hover:bg-amber-50 border-stone-200 text-stone-800';
+                        let rightIcon = '';
+                        if (hasAnswered) {
+                            if (idx === q.answer) {
+                                btnStyle = 'bg-emerald-100 border-emerald-500 text-emerald-950 font-black';
+                                rightIcon = '<span class="text-lg shrink-0">⭕</span>';
+                            } else if (idx === selectedIdx && !isCorrect) {
+                                btnStyle = 'bg-rose-100 border-rose-400 text-rose-900';
+                                rightIcon = '<span class="text-lg shrink-0">❌</span>';
+                            } else {
+                                btnStyle = 'bg-stone-50 border-stone-200 text-stone-400 opacity-75';
+                            }
+                        }
+
+                        return `
+                            <button type="button" data-q-id="${q.id}" data-opt-idx="${idx}" data-theme="${theme}" ${hasAnswered ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-2xl border-2 font-bold text-sm sm:text-base flex items-center justify-between gap-3 transition-all ${hasAnswered ? '' : 'btn-3d cursor-pointer'} ${btnStyle}">
+                                <span class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-xl bg-white border border-stone-300 text-stone-800 font-black text-xs flex items-center justify-center shrink-0">${labels[idx]}</span>
+                                    <span>${optHtml}</span>
+                                </span>
+                                ${rightIcon}
+                            </button>
+                        `;
+                    }).join('');
+
+                    const expText = q.expHtml || escapeHtml(q.exp || '');
+
+                    return `
+                        <div class="bg-white border-3 ${mastered ? 'border-emerald-300' : 'border-amber-200'} rounded-3xl p-4 sm:p-6 cute-card">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-full bg-amber-500 text-white font-black text-xs flex items-center justify-center">Q${index + 1}</span>
+                                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-black border ${accentBadge}">
+                                        ${escapeHtml(q.lesson || q.tag || '')}
+                                    </span>
+                                </div>
+                                <span class="px-3 py-0.5 rounded-full text-xs font-black border ${
+                                    mastered
+                                        ? 'bg-emerald-100 text-emerald-700 border-emerald-300'
+                                        : 'bg-amber-100 text-amber-800 border-amber-300'
+                                }">
+                                    ${mastered ? '✅ 已獲星（可無限重練）' : '🌟 首次答對 +5⭐'}
+                                </span>
+                            </div>
+
+                            <h4 class="text-base sm:text-lg font-black text-stone-800 leading-relaxed mb-4">
+                                ${q.qHtml}
+                            </h4>
+
+                            ${visualHtml}
+
+                            <div class="space-y-2.5">
+                                ${optionsHtml}
+                            </div>
+
+                            ${hasAnswered ? `
+                                <div class="mt-4 p-4 rounded-2xl border-2 ${isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-300'}">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                        <span class="font-black text-sm sm:text-base ${isCorrect ? 'text-emerald-700' : 'text-rose-600'}">
+                                            ${isCorrect ? '🎉 答對了！觀念超清楚！' : '💪 沒關係！看完詳解再試一次：'}
+                                        </span>
+                                        <button type="button" data-retry-q="${q.id}" data-theme="${theme}" class="btn-3d px-3 py-1 rounded-xl bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-black text-xs">
+                                            🔄 再練一次這題
+                                        </button>
+                                    </div>
+                                    <div class="text-sm sm:text-base text-stone-700 font-medium leading-relaxed">
+                                        💡 ${expText}
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function findQuestionById(qId) {
+                const all = [
+                    ...CN_RHETORIC_QUESTIONS,
+                    ...CN_SENTENCE_QUIZ,
+                    ...CN_TYPO_QUESTIONS,
+                    ...MATH_DIVISION_QUESTIONS,
+                    ...MATH_FRACTION_QUESTIONS,
+                    ...MATH_CAPACITY_QUESTIONS,
+                    ...MATH_GEOMETRY_QUESTIONS
+                ];
+                return all.find(q => q.id === qId);
+            }
+
+            function handleAnswerQuestion(qId, optIdx, theme) {
+                const q = findQuestionById(qId);
+                if (!q) return;
+
+                sessionAnswers[qId] = optIdx;
+                const isCorrect = optIdx === q.answer;
+
+                if (isCorrect) {
+                    if (!appState.masteredQuestions[qId]) {
+                        appState.masteredQuestions[qId] = true;
+                        appState.availableStars += 5;
+                        appState.totalStars += 5;
+                        saveState();
+                        updateDashboard();
+                        playSound('ding');
+                        launchConfetti(25);
+                        showToast('答對了！首次過關獲得 +5⭐！', '🌟', 'bg-emerald-500');
+                    } else {
+                        playSound('ding');
+                        showToast('答對了！複習超熟練！', '👍', 'bg-sky-500');
+                    }
+                } else {
+                    playSound('oops');
+                }
+
+                if (theme === 'chinese') renderChineseTab();
+                if (theme === 'math') renderMathTab();
+            }
+
+            // ==================== 分頁 2：國語難點特訓營渲染 ====================
+            function renderChineseTab() {
+                document.querySelectorAll('.cn-mode-btn').forEach(btn => {
+                    const m = btn.getAttribute('data-cn-mode');
+                    if (m === activeCnMode) {
+                        btn.className = 'cn-mode-btn btn-3d py-3 px-4 rounded-2xl font-black text-sm sm:text-base border-2 flex items-center justify-center gap-2 bg-chinese-main text-white border-chinese-dark';
+                    } else {
+                        btn.className = 'cn-mode-btn btn-3d py-3 px-4 rounded-2xl font-black text-sm sm:text-base border-2 flex items-center justify-center gap-2 bg-white hover:bg-rose-50 text-stone-700 border-chinese-border';
+                    }
+                });
+
+                const container = document.getElementById('chinese-mode-container');
+
+                if (activeCnMode === 'rhetoric') {
+                    container.innerHTML = `
+                        <div class="bg-white border-2 border-chinese-border rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+                            <div class="text-sm sm:text-base font-bold text-stone-700">
+                                🔍 <b>修辭小祕訣：</b>有「像、當成」通常是<b>譬喻</b>；把動物或物品當人寫是<b>擬人</b>；自問自答是<b>設問</b>；描寫耳朵聽見的聲音是<b>聽覺摹寫</b>！
+                            </div>
+                            <button type="button" data-reset-group="rhetoric" class="btn-3d px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-chinese-dark border border-chinese-border font-black text-xs shrink-0">
+                                🔄 全部重練一次
+                            </button>
+                        </div>
+                        <div class="space-y-4">
+                            ${renderQuestionCardsHtml(CN_RHETORIC_QUESTIONS, 'chinese')}
+                        </div>
+                    `;
+                } else if (activeCnMode === 'sentence') {
+                    const cardsHtml = CN_SENTENCE_CARDS.map(card => {
+                        const isOpen = !!expandedSentenceCards[card.id];
+                        const isChecked = !!appState.masteredQuestions[card.id];
+                        return `
+                            <div class="bg-white border-3 ${isChecked ? 'border-emerald-300' : 'border-amber-300'} rounded-3xl overflow-hidden cute-card">
+                                <button type="button" data-toggle-sncard="${card.id}" class="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-3 bg-gradient-to-r from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 cursor-pointer">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="text-lg sm:text-xl font-black text-chinese-dark">🧱 「${escapeHtml(card.pattern)}」</span>
+                                        <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-white text-stone-600 border border-amber-200">${escapeHtml(card.source)}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        ${isChecked ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-500 text-white">✅ 已獲星</span>` : `<span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-200 text-amber-900">朗讀打卡 +5⭐</span>`}
+                                        <span class="text-lg font-black text-amber-900">${isOpen ? '▲' : '▼'}</span>
+                                    </div>
+                                </button>
+                                ${isOpen ? `
+                                    <div class="p-4 sm:p-5 space-y-3 border-t-2 border-amber-100">
+                                        <div class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200 text-sm sm:text-base font-bold text-amber-950">
+                                            💡 ${escapeHtml(card.formula)}
+                                        </div>
+                                        <div class="space-y-2 text-sm sm:text-base text-stone-700 font-bold">
+                                            <div class="p-3 rounded-xl bg-cream border border-stone-200">🌟 滿分範例 1：${escapeHtml(card.ex1)}</div>
+                                            <div class="p-3 rounded-xl bg-cream border border-stone-200">🌟 滿分範例 2：${escapeHtml(card.ex2)}</div>
+                                        </div>
+                                        <div class="pt-2 flex justify-end">
+                                            <button type="button" data-checkin-sncard="${card.id}" ${isChecked ? 'disabled' : ''} class="btn-3d px-4 py-2 rounded-2xl font-black text-xs sm:text-sm border-2 ${
+                                                isChecked
+                                                    ? 'bg-emerald-100 text-emerald-700 border-emerald-300 cursor-default'
+                                                    : 'bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-600 cursor-pointer'
+                                            }">
+                                                ${isChecked ? '✅ 已獲星（已完成朗讀與口頭造句）' : '✅ 我已大聲朗讀並自己造出一句（點擊領 +5⭐）'}
+                                            </button>
+                                        </div>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `;
+                    }).join('');
+
+                    container.innerHTML = `
+                        <div class="space-y-4">
+                            <div class="bg-white border-2 border-chinese-border rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-lg font-black text-chinese-dark">🅰️ 第一關：課文句型互動填空（7 題必考關聯詞）</h3>
+                                    <p class="text-xs sm:text-sm text-stone-600 font-bold">讀一讀前後兩句的語氣，選出最通順正確的句型積木！</p>
+                                </div>
+                                <button type="button" data-reset-group="sentence" class="btn-3d px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-chinese-dark border border-chinese-border font-black text-xs shrink-0">
+                                    🔄 重練填空題
+                                </button>
+                            </div>
+                            ${renderQuestionCardsHtml(CN_SENTENCE_QUIZ, 'chinese')}
+                        </div>
+
+                        <div class="pt-4 space-y-4">
+                            <div class="bg-gradient-to-r from-amber-100 to-orange-100 border-2 border-amber-400 rounded-2xl p-4">
+                                <h3 class="text-lg font-black text-amber-950">🅱️ 第二關：課本 6 組句型「滿分範本庫」（大聲朗讀打卡領星！）</h3>
+                                <p class="text-xs sm:text-sm text-amber-900 font-bold mt-0.5">點擊展開「不但…還…、雖然…可是…、一…就…、不是…而是…、為了…、每當…總是…」，唸完並造一句就能打卡領 +5⭐！</p>
+                            </div>
+                            <div class="space-y-3.5">
+                                ${cardsHtml}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="bg-white border-2 border-chinese-border rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+                            <div class="text-sm sm:text-base font-bold text-stone-700">
+                                ✏️ <b>改錯字小祕訣：</b>看清楚部首的意思！例如跟腳有關用「足部（蹈）」、跟竹籃有關用「竹部（籃）」、小兔子別漏掉尾巴一點（兔）！
+                            </div>
+                            <button type="button" data-reset-group="typo" class="btn-3d px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-chinese-dark border border-chinese-border font-black text-xs shrink-0">
+                                🔄 全部重練一次
+                            </button>
+                        </div>
+                        <div class="space-y-4">
+                            ${renderQuestionCardsHtml(CN_TYPO_QUESTIONS, 'chinese')}
+                        </div>
+                    `;
+                }
+            }
+
+            // ==================== 分頁 3：數學魔王突破營渲染（四大單元均附可開合秘笈小抄） ====================
+            function formatCheatSheetBody(rawHtml) {
+                return rawHtml
+                    .replace(/\$\{FRAC_1_8\}/g, frac(1, 8))
+                    .replace(/\$\{FRAC_5_8\}/g, frac(5, 8))
+                    .replace(/\$\{FRAC_6_6\}/g, frac(6, 6))
+                    .replace(/\$\{FRAC_8_8\}/g, frac(8, 8))
+                    .replace(/\$\{FRAC_3_8\}/g, frac(3, 8))
+                    .replace(/\$\{FRAC_4_8\}/g, frac(4, 8))
+                    .replace(/\$\{FRAC_7_8\}/g, frac(7, 8))
+                    .replace(/\$\{FRAC_1_9\}/g, frac(1, 9))
+                    .replace(/\$\{FRAC_7_9\}/g, frac(7, 9))
+                    .replace(/\$\{FRAC_4_9\}/g, frac(4, 9));
+            }
+
+            function renderMathTab() {
+                document.querySelectorAll('.math-mode-btn').forEach(btn => {
+                    const m = btn.getAttribute('data-math-mode');
+                    if (m === activeMathMode) {
+                        btn.className = 'math-mode-btn btn-3d py-3 px-3 rounded-2xl font-black text-xs sm:text-sm border-2 flex items-center justify-center gap-1.5 bg-math-main text-white border-math-dark';
+                    } else {
+                        btn.className = 'math-mode-btn btn-3d py-3 px-3 rounded-2xl font-black text-xs sm:text-sm border-2 flex items-center justify-center gap-1.5 bg-white hover:bg-sky-50 text-stone-700 border-math-border';
+                    }
+                });
+
+                const modeQuestionsMap = {
+                    division: MATH_DIVISION_QUESTIONS,
+                    fraction: MATH_FRACTION_QUESTIONS,
+                    capacity: MATH_CAPACITY_QUESTIONS,
+                    geometry: MATH_GEOMETRY_QUESTIONS
+                };
+
+                const sheet = MATH_CHEAT_SHEETS[activeMathMode];
+                const isOpen = !!openMathCheatSheets[activeMathMode];
+                const questions = modeQuestionsMap[activeMathMode] || MATH_DIVISION_QUESTIONS;
+
+                const cardColors = [
+                    'bg-amber-50 border-amber-300 text-amber-950',
+                    'bg-sky-50 border-sky-300 text-sky-950',
+                    'bg-emerald-50 border-emerald-300 text-emerald-950'
+                ];
+
+                const cardsHtml = sheet.cards.map((c, i) => `
+                    <div class="p-3.5 rounded-2xl border-2 ${cardColors[i % cardColors.length]}">
+                        <div class="font-black mb-1 text-sm">${escapeHtml(c.title)}</div>
+                        <p class="text-stone-700 font-bold text-xs sm:text-sm leading-relaxed">${formatCheatSheetBody(c.body)}</p>
+                    </div>
+                `).join('');
+
+                const container = document.getElementById('math-mode-container');
+                container.innerHTML = `
+                    <div class="bg-white border-2 border-math-border rounded-3xl p-4 sm:p-5 space-y-3 cute-card">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <button type="button" data-toggle-math-cheat="${activeMathMode}" class="btn-3d px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 border-2 border-amber-600 font-black text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+                                <span>${escapeHtml(sheet.title)}</span>
+                                <span>${isOpen ? '▲ 收合' : '▼ 展開看秘笈'}</span>
+                            </button>
+                            <button type="button" data-reset-group="${activeMathMode}" class="btn-3d px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-math-dark border border-math-border font-black text-xs">
+                                🔄 本單元全部重練
+                            </button>
+                        </div>
+                        ${isOpen ? `
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-sky-100">
+                                ${cardsHtml}
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="space-y-4">
+                        ${renderQuestionCardsHtml(questions, 'math')}
+                    </div>
+                `;
+            }
+
+            // 國語與數學特訓區事件委派
+            function bindTrainingEvents(containerId) {
+                document.getElementById(containerId).addEventListener('click', (e) => {
+                    // 1. 數學各單元重點秘笈小抄開合
+                    const cheatBtn = e.target.closest('[data-toggle-math-cheat]');
+                    if (cheatBtn) {
+                        const mode = cheatBtn.getAttribute('data-toggle-math-cheat');
+                        openMathCheatSheets[mode] = !openMathCheatSheets[mode];
+                        renderMathTab();
+                        return;
+                    }
+
+                    // 2. 作答選項點擊
+                    const optBtn = e.target.closest('[data-q-id]');
+                    if (optBtn && !optBtn.disabled) {
+                        const qId = optBtn.getAttribute('data-q-id');
+                        const idx = Number(optBtn.getAttribute('data-opt-idx'));
+                        const theme = optBtn.getAttribute('data-theme');
+                        handleAnswerQuestion(qId, idx, theme);
+                        return;
+                    }
+
+                    // 3. 單題重練
+                    const retryBtn = e.target.closest('[data-retry-q]');
+                    if (retryBtn) {
+                        const qId = retryBtn.getAttribute('data-retry-q');
+                        const theme = retryBtn.getAttribute('data-theme');
+                        delete sessionAnswers[qId];
+                        if (theme === 'chinese') renderChineseTab();
+                        if (theme === 'math') renderMathTab();
+                        return;
+                    }
+
+                    // 4. 整組重練
+                    const resetGroupBtn = e.target.closest('[data-reset-group]');
+                    if (resetGroupBtn) {
+                        const group = resetGroupBtn.getAttribute('data-reset-group');
+                        const map = {
+                            rhetoric: CN_RHETORIC_QUESTIONS,
+                            sentence: CN_SENTENCE_QUIZ,
+                            typo: CN_TYPO_QUESTIONS,
+                            division: MATH_DIVISION_QUESTIONS,
+                            fraction: MATH_FRACTION_QUESTIONS,
+                            capacity: MATH_CAPACITY_QUESTIONS,
+                            geometry: MATH_GEOMETRY_QUESTIONS
+                        };
+                        (map[group] || []).forEach(q => delete sessionAnswers[q.id]);
+                        if (['rhetoric', 'sentence', 'typo'].includes(group)) renderChineseTab();
+                        else renderMathTab();
+                        showToast('本單元題目已準備好重新挑戰囉！', '🔄', 'bg-sky-500');
+                        return;
+                    }
+
+                    // 5. 造句範本卡片展開/收合
+                    const toggleCardBtn = e.target.closest('[data-toggle-sncard]');
+                    if (toggleCardBtn) {
+                        const cId = toggleCardBtn.getAttribute('data-toggle-sncard');
+                        expandedSentenceCards[cId] = !expandedSentenceCards[cId];
+                        renderChineseTab();
+                        return;
+                    }
+
+                    // 6. 造句範本朗讀打卡領 +5⭐
+                    const checkinBtn = e.target.closest('[data-checkin-sncard]');
+                    if (checkinBtn && !checkinBtn.disabled) {
+                        const cId = checkinBtn.getAttribute('data-checkin-sncard');
+                        if (!appState.masteredQuestions[cId]) {
+                            appState.masteredQuestions[cId] = true;
+                            appState.availableStars += 5;
+                            appState.totalStars += 5;
+                            saveState();
+                            updateDashboard();
+                            renderChineseTab();
+                            playSound('ding');
+                            launchConfetti(30);
+                            showToast('太棒了！完成大聲朗讀與造句練習，獲得 +5⭐！', '🗣️', 'bg-emerald-500');
+                        }
+                    }
+                });
+            }
+
+            bindTrainingEvents('chinese-mode-container');
+            bindTrainingEvents('math-mode-container');
+
+            // ==================== 分頁 4：集點寶藏屋與兌換紀錄 ====================
+            function getAllRewards() {
+                return [...DEFAULT_REWARDS, ...appState.customRewards];
+            }
+
+            function renderRewardsTab() {
+                document.getElementById('shop-wallet-stars').textContent = appState.availableStars;
+                document.getElementById('shop-history-stars').textContent = appState.totalStars;
+
+                const grid = document.getElementById('rewards-grid');
+                grid.innerHTML = '';
+
+                getAllRewards().forEach(rw => {
+                    const canBuy = appState.availableStars >= rw.cost;
+                    const isCustom = String(rw.id).startsWith('custom-rw-');
+
+                    const card = document.createElement('div');
+                    card.className = 'bg-white border-2 border-amber-200 rounded-3xl p-5 cute-card flex flex-col justify-between gap-4 relative';
+                    card.innerHTML = `
+                        ${isCustom ? `<button type="button" data-del-custom-rw="${escapeHtml(rw.id)}" title="刪除此自訂獎勵" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-stone-100 hover:bg-red-100 text-stone-400 hover:text-red-600 font-bold text-xs flex items-center justify-center">✕</button>` : ''}
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-3xl mb-3">
+                                ${escapeHtml(rw.icon)}
+                            </div>
+                            <h3 class="text-lg font-black text-stone-800">${escapeHtml(rw.title)}</h3>
+                            <p class="text-xs sm:text-sm text-stone-600 font-medium mt-1 leading-relaxed">
+                                ${escapeHtml(rw.desc || '爸媽與小勇者約定的專屬心願獎勵！')}
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-amber-100 flex items-center justify-between gap-2">
+                            <span class="text-lg font-black text-amber-600">⭐ ${rw.cost}</span>
+                            <button type="button" data-redeem-rw="${escapeHtml(rw.id)}" class="btn-3d px-4 py-2 rounded-xl font-black text-xs sm:text-sm border-2 ${
+                                canBuy
+                                    ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-600 cursor-pointer'
+                                    : 'bg-stone-100 text-stone-400 border-stone-200 cursor-not-allowed'
+                            }">
+                                ${canBuy ? '🎁 立即兌換' : `還差 ${rw.cost - appState.availableStars}⭐`}
+                            </button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+
+                // 渲染兌換紀錄清單
+                const listEl = document.getElementById('redemption-history-list');
+                listEl.innerHTML = '';
+                document.getElementById('redemption-count-badge').textContent = `共 ${appState.redemptions.length} 筆紀錄`;
+
+                if (appState.redemptions.length === 0) {
+                    listEl.innerHTML = `
+                        <div class="col-span-full bg-rose-50/50 border-2 border-dashed border-rose-200 rounded-2xl p-8 text-center text-stone-500 font-bold text-sm sm:text-base">
+                            📜 目前還沒有兌換紀錄喔！完成任務收集星星，就能來集點寶藏屋開寶箱換禮物！
+                        </div>
+                    `;
+                } else {
+                    appState.redemptions.forEach(rec => {
+                        const item = document.createElement('div');
+                        item.className = `rounded-2xl border-2 p-4 flex items-center justify-between gap-3 ${
+                            rec.fulfilled
+                                ? 'bg-stone-50 border-stone-200'
+                                : 'bg-gradient-to-r from-rose-50 to-amber-50 border-rose-300 shadow-2xs'
+                        }`;
+                        item.innerHTML = `
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-12 h-12 rounded-2xl bg-white border border-rose-200 flex items-center justify-center text-2xl shrink-0">
+                                    ${escapeHtml(rec.icon)}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="font-black text-sm sm:text-base text-stone-800 truncate">${escapeHtml(rec.title)}</div>
+                                    <div class="text-xs font-bold text-stone-500 mt-0.5">${escapeHtml(rec.time)}｜扣點 ${rec.cost}⭐</div>
+                                </div>
+                            </div>
+                            <div class="shrink-0">
+                                ${rec.fulfilled
+                                    ? `<span class="stamp-badge inline-block px-3 py-1 rounded-xl border-2 border-emerald-600 bg-emerald-100 text-emerald-800 font-black text-xs">✅ 已實現</span>`
+                                    : `<button type="button" data-fulfill-rec="${escapeHtml(rec.id)}" class="btn-3d px-3 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black text-xs border-2 border-rose-600">蓋章實現 ✅</button>`
+                                }
+                            </div>
+                        `;
+                        listEl.appendChild(item);
+                    });
+                }
+            }
+
+            // 寶藏屋點擊事件委派
+            document.getElementById('rewards-grid').addEventListener('click', (e) => {
+                const delBtn = e.target.closest('[data-del-custom-rw]');
+                if (delBtn) {
+                    const rwId = delBtn.getAttribute('data-del-custom-rw');
+                    openModal({
+                        icon: '🗑️',
+                        title: '移除這個自訂獎勵？',
+                        bodyHtml: '<p class="text-center">確定要把這個自訂獎勵從寶藏屋下架嗎？</p>',
+                        buttons: [
+                            { text: '取消', className: 'bg-stone-200 hover:bg-stone-300 text-stone-700 border-stone-300' },
+                            {
+                                text: '確定移除',
+                                className: 'bg-rose-500 hover:bg-rose-600 text-white border-rose-600',
+                                onClick: () => {
+                                    appState.customRewards = appState.customRewards.filter(r => r.id !== rwId);
+                                    saveState();
+                                    renderRewardsTab();
+                                    showToast('已移除自訂獎勵', '🗑️', 'bg-stone-600');
+                                }
+                            }
+                        ]
+                    });
+                    return;
+                }
+
+                const redeemBtn = e.target.closest('[data-redeem-rw]');
+                if (redeemBtn) {
+                    const rwId = redeemBtn.getAttribute('data-redeem-rw');
+                    const rw = getAllRewards().find(r => r.id === rwId);
+                    if (!rw) return;
+
+                    if (appState.availableStars < rw.cost) {
+                        playSound('oops');
+                        showToast(`還差 ${rw.cost - appState.availableStars} 顆星星就能兌換囉，繼續加油！`, '💪', 'bg-amber-600');
+                        return;
+                    }
+
+                    openModal({
+                        icon: rw.icon,
+                        title: '確定兌換這個心願禮物嗎？',
+                        bodyHtml: `<p class="text-center">即將使用 <b class="text-amber-600">${rw.cost} ⭐</b> 兌換「<b>${escapeHtml(rw.title)}</b>」，兌換後會自動記錄在下方清單中喔！</p>`,
+                        buttons: [
+                            { text: '再存一下', className: 'bg-stone-200 hover:bg-stone-300 text-stone-700 border-stone-300' },
+                            {
+                                text: '確定兌換 🎉',
+                                className: 'bg-amber-500 hover:bg-amber-600 text-white border-amber-600',
+                                onClick: () => {
+                                    appState.availableStars -= rw.cost;
+                                    const now = new Date();
+                                    const tStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                                    appState.redemptions.unshift({
+                                        id: 'rec-' + Date.now(),
+                                        icon: rw.icon,
+                                        title: rw.title,
+                                        cost: rw.cost,
+                                        time: tStr,
+                                        fulfilled: false
+                                    });
+                                    saveState();
+                                    updateDashboard();
+                                    renderRewardsTab();
+                                    playSound('fanfare');
+                                    launchConfetti(65);
+                                    showToast(`兌換成功：【${rw.title}】！快拿給爸媽看吧！`, '🎁', 'bg-rose-500');
+                                }
+                            }
+                        ]
+                    });
+                }
+            });
+
+            // 兌換紀錄蓋章事件
+            document.getElementById('redemption-history-list').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-fulfill-rec]');
+                if (!btn) return;
+                const recId = btn.getAttribute('data-fulfill-rec');
+                const rec = appState.redemptions.find(r => r.id === recId);
+                if (!rec) return;
+
+                openModal({
+                    icon: '💮',
+                    title: '蓋上心願實現紀念章！',
+                    bodyHtml: `<p class="text-center">爸爸媽媽已經幫忙實現「<b>${escapeHtml(rec.title)}</b>」了嗎？</p>`,
+                    buttons: [
+                        { text: '稍後再蓋', className: 'bg-stone-200 hover:bg-stone-300 text-stone-700 border-stone-300' },
+                        {
+                            text: '蓋章實現 ✅',
+                            className: 'bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-600',
+                            onClick: () => {
+                                rec.fulfilled = true;
+                                saveState();
+                                renderRewardsTab();
+                                playSound('fanfare');
+                                launchConfetti(40);
+                                showToast('心願已蓋章實現！太幸福啦！', '💮', 'bg-emerald-600');
+                            }
+                        }
+                    ]
+                });
+            });
+
+            // ➕ 新增自訂獎勵彈窗
+            document.getElementById('btn-open-add-reward').addEventListener('click', () => {
+                openModal({
+                    icon: '➕',
+                    title: '新增家長自訂獎勵',
+                    bodyHtml: `
+                        <div class="space-y-3">
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-xs font-black text-stone-600 mb-1">選擇圖示 Emoji：</label>
+                                    <select id="modal-rw-icon" class="w-full px-3 py-2 rounded-xl border-2 border-amber-300 font-bold text-sm bg-white">
+                                        <option value="🍦">🍦 冰淇淋甜點</option>
+                                        <option value="📚">📚 買喜歡的書</option>
+                                        <option value="🎮">🎮 遊戲時間</option>
+                                        <option value="🎨">🎨 美術小禮物</option>
+                                        <option value="🍕">🍕 披薩大餐</option>
+                                        <option value="🏕️">🏕️ 假日小旅行</option>
+                                        <option value="🧸">🧸 驚喜小禮物</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-black text-stone-600 mb-1">需要幾顆星星：</label>
+                                    <input type="number" id="modal-rw-cost" value="120" min="10" max="2000" step="10" class="w-full px-3 py-2 rounded-xl border-2 border-amber-300 font-black text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-stone-600 mb-1">獎勵名稱（必填）：</label>
+                                <input type="text" id="modal-rw-title" placeholder="例如：週末去動物園玩半天！" class="w-full px-3 py-2 rounded-xl border-2 border-amber-300 font-bold text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-stone-600 mb-1">溫馨小說明（選填）：</label>
+                                <input type="text" id="modal-rw-desc" placeholder="例如：和爸爸媽媽一起開心出發！" class="w-full px-3 py-2 rounded-xl border-2 border-amber-300 font-bold text-sm">
+                            </div>
+                        </div>
+                    `,
+                    buttons: [
+                        { text: '取消', className: 'bg-stone-200 hover:bg-stone-300 text-stone-700 border-stone-300' },
+                        {
+                            text: '新增上架 🎁',
+                            keepOpenOnValidate: true,
+                            className: 'bg-rose-500 hover:bg-rose-600 text-white border-rose-600',
+                            onClick: () => {
+                                const icon = document.getElementById('modal-rw-icon').value;
+                                const costVal = Number(document.getElementById('modal-rw-cost').value);
+                                const title = document.getElementById('modal-rw-title').value.trim();
+                                const desc = document.getElementById('modal-rw-desc').value.trim();
+
+                                if (!title) {
+                                    playSound('oops');
+                                    showToast('請輸入獎勵名稱喔！', '✏️', 'bg-rose-500');
+                                    return false;
+                                }
+                                const cost = Math.min(5000, Math.max(5, costVal || 100));
+                                appState.customRewards.push({
+                                    id: 'custom-rw-' + Date.now(),
+                                    icon: icon,
+                                    title: title,
+                                    desc: desc || '爸媽與小勇者一起約定的專屬獎勵！',
+                                    cost: cost
+                                });
+                                saveState();
+                                renderRewardsTab();
+                                playSound('ding');
+                                showToast(`已新增獎勵：【${title}】(${cost}⭐)！`, '🎁', 'bg-emerald-600');
+                                return true;
+                            }
+                        }
+                    ]
+                });
+            });
+
+            // 家長暖心加星按鈕
+            document.getElementById('btn-parent-quick-bonus').addEventListener('click', () => {
+                openModal({
+                    icon: '💖',
+                    title: '家長暖心加星鼓勵',
+                    bodyHtml: `
+                        <p class="text-center mb-3 font-bold">小勇者今天表現超棒嗎？點選理由立即發送 <b class="text-amber-600">+15⭐</b> 鼓勵！</p>
+                        <select id="modal-bonus-reason" class="w-full px-3 py-2.5 rounded-xl border-2 border-amber-300 font-bold text-sm bg-white">
+                            <option value="主動坐好開始複習，態度超棒">🚀 主動坐好開始複習，態度超棒 (+15⭐)</option>
+                            <option value="國語造句與字跡工整漂亮">✍️ 國語造句與字跡工整漂亮 (+15⭐)</option>
+                            <option value="數學直式整齊、認真檢查餘數與單位">🧮 數學直式整齊、認真檢查餘數與單位 (+15⭐)</option>
+                            <option value="也有認真複習自然、英語與社會">🌍 也有認真複習自然、英語與社會 (+15⭐)</option>
+                        </select>
+                    `,
+                    buttons: [
+                        { text: '取消', className: 'bg-stone-200 hover:bg-stone-300 text-stone-700 border-stone-300' },
+                        {
+                            text: '發送星星 🌟',
+                            className: 'bg-amber-500 hover:bg-amber-600 text-white border-amber-600',
+                            onClick: () => {
+                                const reason = document.getElementById('modal-bonus-reason').value;
+                                appState.availableStars += 15;
+                                appState.totalStars += 15;
+                                saveState();
+                                updateDashboard();
+                                renderRewardsTab();
+                                playSound('fanfare');
+                                launchConfetti(45);
+                                showToast(`爸媽鼓勵：【${reason}】獲得 +15⭐！`, '💖', 'bg-amber-500');
+                            }
+                        }
+                    ]
+                });
+            });
+
+            // 🔄 二次確認安全重置學習紀錄
+            document.getElementById('btn-reset-all-progress').addEventListener('click', () => {
+                openModal({
+                    icon: '⚠️',
+                    title: '確定要重置學習紀錄嗎？',
+                    bodyHtml: '<p class="text-center">重置後，目前已收集的<b>星星、15天任務打勾、特訓題庫獲星紀錄、兌換清單與自訂獎勵</b>都會歸零喔！</p>',
+                    buttons: [
+                        { text: '取消保留', className: 'bg-stone-200 hover:bg-stone-300 text-stone-700 border-stone-300' },
+                        {
+                            text: '下一步確認',
+                            className: 'bg-red-500 hover:bg-red-600 text-white border-red-600',
+                            onClick: () => {
+                                setTimeout(() => {
+                                    openModal({
+                                        icon: '🗑️',
+                                        title: '二次確認：真的要清空所有紀錄嗎？',
+                                        bodyHtml: '<p class="text-center font-bold text-red-600">按下「確定全部清空」後將無法復原，網頁會回到全新的 1/1 狀態！</p>',
+                                        buttons: [
+                                            { text: '不重置了', className: 'bg-stone-200 hover:bg-stone-300 text-stone-700 border-stone-300' },
+                                            {
+                                                text: '確定全部清空',
+                                                className: 'bg-red-600 hover:bg-red-700 text-white border-red-700',
+                                                onClick: () => {
+                                                    const keepMuted = appState.muted;
+                                                    appState = getInitialState();
+                                                    appState.muted = keepMuted;
+                                                    sessionAnswers = {};
+                                                    saveState();
+                                                    updateDashboard();
+                                                    renderSchedule();
+                                                    renderChineseTab();
+                                                    renderMathTab();
+                                                    renderRewardsTab();
+                                                    showToast('已安全重置所有學習紀錄，從 1/1 重新出發吧！', '🌱', 'bg-emerald-600');
+                                                }
+                                            }
+                                        ]
+                                    });
+                                }, 120);
+                            }
+                        }
+                    ]
+                });
+            });
+
+            // 📋 查看老師考程總覽 Modal
+            document.getElementById('btn-exam-overview-modal').addEventListener('click', () => {
+                openModal({
+                    icon: '📋',
+                    title: '期末評量 ＆ 複習考日程表對照',
+                    bodyHtml: `
+                        <div class="space-y-3 text-xs sm:text-sm">
+                            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-300">
+                                <div class="font-black text-amber-900 mb-1">✏️ 平時複習考進度</div>
+                                <ul class="space-y-1 font-bold text-stone-700">
+                                    <li>• 1/7(四)：國 L7-9 卷</li>
+                                    <li>• 1/8(五)：數 L8-9 卷（公升和毫升、分數）</li>
+                                    <li>• 1/11(一)：國 L7-12 卷、數 L5-9 卷</li>
+                                    <li>• 1/12(二)：國 L7-12 語詞成語聽寫、社 L3-4 卷</li>
+                                    <li>• 1/13(三)：國 L7-12 改錯卷</li>
+                                    <li>• 1/14(四)：社 L1.2 卷</li>
+                                </ul>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-sky-50 border border-sky-300">
+                                <div class="font-black text-sky-900 mb-1">🌟 期末評量範圍</div>
+                                <ul class="space-y-1 font-bold text-stone-700">
+                                    <li>• <b>1/14(四)</b>：國語 L7～L11（含語文天地三、四）、自然 L3-L4、英語 U3, U4, Review 2</li>
+                                    <li>• <b>1/15(五)</b>：數學 L5～L9（角、面積、除法、公升和毫升、分數）</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `,
+                    buttons: [{ text: '關閉視窗 👍' }]
+                });
+            });
+
+            // ==================== 全域按鈕綁定與啟動 ====================
+            function init() {
+                loadState();
+
+                // 音效切換
+                document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+                    appState.muted = !appState.muted;
+                    saveState();
+                    updateDashboard();
+                    if (!appState.muted) playSound('ding');
+                    showToast(appState.muted ? '已切換為靜音模式 🔇' : '已開啟輕快音效 🔊', appState.muted ? '🔇' : '🔊', 'bg-stone-700');
+                });
+
+                // 頂部四大核心分頁切換
+                document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        switchTab(btn.getAttribute('data-tab'));
+                    });
+                });
+
+                // 日程篩選按鈕
+                document.querySelectorAll('.schedule-filter-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        scheduleFilter = btn.getAttribute('data-filter');
+                        renderSchedule();
+                    });
+                });
+
+                // 國語三個子模式切換
+                document.querySelectorAll('.cn-mode-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        activeCnMode = btn.getAttribute('data-cn-mode');
+                        renderChineseTab();
+                    });
+                });
+
+                // 數學四個子模式切換
+                document.querySelectorAll('.math-mode-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        activeMathMode = btn.getAttribute('data-math-mode');
+                        renderMathTab();
+                    });
+                });
+
+                updateDashboard();
+                switchTab('schedule');
+            }
+
+            window.addEventListener('DOMContentLoaded', init);
+        })();
+    </script>
+</body>
+</html>
